@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { FiSave, FiLoader, FiX, FiPlus, FiMenu } from 'react-icons/fi'
+import { FiSave, FiLoader, FiX, FiPlus, FiChevronUp, FiChevronDown, FiAlertCircle } from 'react-icons/fi'
 
 export default function TutorialForm({ initial = {}, isNew, endpoint, headers, onSuccess, onCancel }) {
   const [form, setForm] = useState({
@@ -98,13 +98,13 @@ export default function TutorialForm({ initial = {}, isNew, endpoint, headers, o
     }
   }
 
-  const input = "w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-gray-200 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all placeholder:text-gray-600"
+  const input = "w-full bg-white border border-ink-300 rounded-lg px-3.5 py-2.5 text-sm text-ink-900 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all placeholder:text-ink-400"
   
   return (
     <form onSubmit={handleSubmit} className="space-y-8 animate-fade-in relative">
       {error && (
-        <div className="bg-red-900/30 border border-red-500/50 text-red-400 p-4 rounded-xl text-sm flex items-center gap-3">
-          <FiX className="w-5 h-5 flex-shrink-0" />
+        <div className="flex items-center gap-2 rounded-lg bg-red-50 px-3.5 py-3 text-sm text-red-700 ring-1 ring-inset ring-red-200">
+          <FiAlertCircle className="h-4 w-4 flex-shrink-0" />
           <p>{error}</p>
         </div>
       )}
@@ -112,26 +112,26 @@ export default function TutorialForm({ initial = {}, isNew, endpoint, headers, o
       {/* Basic Info */}
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wide">Module Title *</label>
+          <label className="mb-1.5 block text-xs font-medium text-ink-700">Module Title *</label>
           <input value={form.title} onChange={e => set('title', e.target.value)} required className={input} placeholder="e.g. Getting Started with C" />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wide">Parent Course *</label>
+          <label className="mb-1.5 block text-xs font-medium text-ink-700">Parent Course *</label>
           <select value={form.course} onChange={e => set('course', e.target.value)} className={input}>
             {coursesList.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}
           </select>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wide">Description</label>
+          <label className="mb-1.5 block text-xs font-medium text-ink-700">Description</label>
           <textarea value={form.description} onChange={e => set('description', e.target.value)} rows={3} className={input} placeholder="Brief description of this module..." />
         </div>
       </div>
 
       {/* Map Articles */}
-      <div className="bg-gray-800/50 p-6 rounded-2xl border border-gray-700">
-        <h3 className="text-sm font-semibold text-white mb-4 uppercase tracking-wide">Map Articles to this Module</h3>
+      <div className="rounded-xl border border-ink-200 bg-ink-50/60 p-5">
+        <h3 className="mb-4 text-xs font-semibold uppercase tracking-wide text-ink-800">Map Articles to this Module</h3>
         
         {/* Add Article Control */}
         <div className="flex gap-2 mb-6">
@@ -149,7 +149,7 @@ export default function TutorialForm({ initial = {}, isNew, endpoint, headers, o
             type="button" 
             onClick={handleAddArticle}
             disabled={!selectedArticleId}
-            className="px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-xl flex items-center gap-2 disabled:opacity-50 transition-colors"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-ink-300 bg-white px-3.5 text-sm font-medium text-ink-800 transition-colors hover:bg-ink-100 hover:text-ink-900 disabled:opacity-50"
           >
             <FiPlus /> Add
           </button>
@@ -157,7 +157,7 @@ export default function TutorialForm({ initial = {}, isNew, endpoint, headers, o
 
         {/* List of mapped articles */}
         {form.articles.length === 0 ? (
-          <div className="text-center py-8 border-2 border-dashed border-gray-700 rounded-xl text-gray-500 text-sm">
+          <div className="rounded-lg border border-dashed border-ink-300 py-8 text-center text-sm text-ink-500">
             No articles mapped yet. Add some articles to build this tutorial module.
           </div>
         ) : (
@@ -168,14 +168,14 @@ export default function TutorialForm({ initial = {}, isNew, endpoint, headers, o
               const title = articleObj ? articleObj.title : 'Loading...';
               
               return (
-                <div key={index} className="flex items-center gap-3 bg-gray-900 border border-gray-700 rounded-xl p-3">
-                  <div className="text-gray-500 px-2 cursor-grab flex flex-col gap-1 items-center">
-                    <button type="button" onClick={() => moveArticle(index, -1)} disabled={index === 0} className="hover:text-white disabled:opacity-30">▲</button>
-                    <button type="button" onClick={() => moveArticle(index, 1)} disabled={index === form.articles.length - 1} className="hover:text-white disabled:opacity-30">▼</button>
+                <div key={index} className="flex items-center gap-3 rounded-lg border border-ink-200 bg-white p-2.5 transition-colors hover:border-ink-300">
+                  <div className="flex flex-col items-center gap-0.5 px-1 text-ink-500">
+                    <button type="button" onClick={() => moveArticle(index, -1)} disabled={index === 0} className="rounded p-0.5 hover:bg-ink-100 hover:text-ink-900 disabled:opacity-30" aria-label="Move up"><FiChevronUp className="h-3.5 w-3.5" /></button>
+                    <button type="button" onClick={() => moveArticle(index, 1)} disabled={index === form.articles.length - 1} className="rounded p-0.5 hover:bg-ink-100 hover:text-ink-900 disabled:opacity-30" aria-label="Move down"><FiChevronDown className="h-3.5 w-3.5" /></button>
                   </div>
-                  <span className="text-gray-400 font-mono text-xs w-6">{index + 1}.</span>
-                  <span className="flex-1 text-sm text-gray-200 font-medium">{title}</span>
-                  <button type="button" onClick={() => handleRemoveArticle(index)} className="text-red-400/50 hover:text-red-400 p-2 transition-colors">
+                  <span className="text-ink-500 font-mono text-xs w-6">{index + 1}.</span>
+                  <span className="flex-1 text-sm text-ink-800 font-medium">{title}</span>
+                  <button type="button" onClick={() => handleRemoveArticle(index)} className="rounded-md p-2 text-ink-500 transition-colors hover:bg-red-50 hover:text-red-600">
                     <FiX />
                   </button>
                 </div>
@@ -186,11 +186,11 @@ export default function TutorialForm({ initial = {}, isNew, endpoint, headers, o
       </div>
 
       {/* Sticky Bottom Actions */}
-      <div className="sticky bottom-0 bg-gray-800/90 backdrop-blur-xl border-t border-gray-700 p-4 -mx-6 -mb-6 flex gap-3 mt-8">
-        <button type="button" onClick={onCancel} className="flex-1 px-6 py-2.5 bg-gray-700 text-white rounded-xl text-sm font-semibold hover:bg-gray-600 transition-colors">
+      <div className="sticky bottom-0 -mx-6 -mb-6 mt-8 flex gap-3 border-t border-ink-200 bg-white/90 p-4 backdrop-blur">
+        <button type="button" onClick={onCancel} className="flex-1 inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-ink-300 bg-white px-4 text-sm font-medium text-ink-800 transition-colors hover:bg-ink-100 hover:text-ink-900">
           Cancel
         </button>
-        <button type="submit" disabled={loading} className="flex-1 px-6 py-2.5 bg-primary-600 text-white rounded-xl text-sm font-semibold hover:bg-primary-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-60">
+        <button type="submit" disabled={loading} className="flex-1 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-700 disabled:opacity-60">
           {loading ? <FiLoader className="w-4 h-4 animate-spin" /> : <FiSave className="w-4 h-4" />}
           {isNew ? 'Create Module' : 'Save Changes'}
         </button>

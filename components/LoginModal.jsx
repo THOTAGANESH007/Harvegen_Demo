@@ -3,8 +3,10 @@
 import { useState } from 'react'
 import {
   FiMail, FiX, FiShield, FiCheckCircle, FiUser,
-  FiArrowLeft, FiLoader, FiLock, FiEye, FiEyeOff, FiLogIn
+  FiArrowLeft, FiLoader, FiLock, FiEye, FiEyeOff, FiLogIn, FiAlertCircle
 } from 'react-icons/fi'
+import { LogoMark } from '@/components/Logo'
+import { Button } from '@/components/ui/button'
 
 const BRANCH_OPTIONS = [
   { value: '', label: 'Select your branch / field of interest' },
@@ -154,105 +156,116 @@ export default function LoginModal({ isOpen, onClose, onLogin }) {
     }
   }
 
-  const inputCls = 'w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 outline-none transition-all text-sm bg-white text-gray-900 placeholder-gray-400'
+  const inputCls = 'input'
+  const labelCls = 'label'
+  const iconCls = 'pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400'
+
+  const errorBox = error ? (
+    <div role="alert" className="flex items-start gap-2.5 rounded-lg bg-red-50 px-3.5 py-3 text-sm text-red-700 ring-1 ring-red-200">
+      <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+      <span>{error}</span>
+    </div>
+  ) : null
+
+  const passwordToggle = (
+    <button type="button" onClick={() => setShowPassword(s => !s)} tabIndex={-1}
+      aria-label={showPassword ? 'Hide password' : 'Show password'}
+      className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 transition-colors hover:text-ink-700">
+      {showPassword ? <FiEyeOff className="h-4 w-4" /> : <FiEye className="h-4 w-4" />}
+    </button>
+  )
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={handleClose} />
+      <div className="absolute inset-0 bg-ink-950/40 backdrop-blur-sm animate-fade-in" onClick={handleClose} />
 
       {/* Modal */}
-      <div className="relative w-full max-w-[420px] bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[95vh] flex flex-col">
+      <div className="relative flex max-h-[95vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-card-hover animate-slide-up">
 
         {/* Close */}
-        <button onClick={handleClose} className="absolute top-4 right-4 z-10 text-white/70 hover:text-white transition-colors p-1">
-          <FiX className="w-5 h-5" />
+        <button
+          type="button"
+          onClick={handleClose}
+          aria-label="Close"
+          className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-lg text-ink-400 transition-colors hover:bg-ink-100 hover:text-ink-900"
+        >
+          <FiX className="h-4 w-4" />
         </button>
 
-        {/* Header Banner */}
-        <div className="bg-gradient-to-br from-[#1e3a8a] to-primary-600 px-6 pt-7 pb-8 text-center flex-shrink-0">
-          <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-3">
-            {mode === 'signin'
-              ? <FiLogIn className="w-5 h-5 text-white" />
-              : <FiUser className="w-5 h-5 text-white" />
-            }
-          </div>
-          <h2 className="text-xl font-bold text-white">
+        {/* Header */}
+        <div className="shrink-0 px-6 pt-7 sm:px-8">
+          <LogoMark className="mb-5 h-9 w-9" />
+          <h2 className="text-xl font-semibold tracking-tight text-ink-900">
             {step === 'otp' ? 'Check your inbox' : mode === 'signin' ? 'Welcome back' : 'Create your account'}
           </h2>
-          <p className="text-white/70 text-sm mt-1">
+          <p className="mt-1 text-sm text-ink-500">
             {step === 'otp'
-              ? `6-digit code sent to ${email}`
+              ? <>6-digit code sent to <span className="font-medium text-ink-900">{email}</span></>
               : mode === 'signin'
-              ? 'Sign in to continue to Harvegen'
-              : 'Join the embedded systems community'
+              ? 'Sign in to continue to Harvegen.'
+              : 'Join the embedded systems community.'
             }
           </p>
         </div>
 
         {/* Scrollable Body */}
-        <div className="overflow-y-auto flex-1">
+        <div className="flex-1 overflow-y-auto">
 
           {/* ═══════════════════════════════════════════
               SIGN-IN FORM (direct login — no OTP)
               ═══════════════════════════════════════════ */}
           {mode === 'signin' && step === 'form' && (
-            <form onSubmit={handleSignIn} className="px-6 py-6 space-y-4">
+            <form onSubmit={handleSignIn} className="space-y-4 px-6 pb-7 pt-6 sm:px-8">
 
               {/* Email */}
               <div>
-                <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">Email Address</label>
+                <label className={labelCls}>Email address</label>
                 <div className="relative">
-                  <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                  <FiMail className={iconCls} />
                   <input
                     type="email" value={email} onChange={e => setEmail(e.target.value)}
                     placeholder="you@example.com" required autoFocus
-                    className={`${inputCls} pl-9`}
+                    className={`${inputCls} pl-10`}
                   />
                 </div>
               </div>
 
               {/* Password */}
               <div>
-                <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">Password</label>
+                <label className={labelCls}>Password</label>
                 <div className="relative">
-                  <FiLock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                  <FiLock className={iconCls} />
                   <input
                     type={showPassword ? 'text' : 'password'} value={password}
                     onChange={e => setPassword(e.target.value)}
                     placeholder="Your password" required minLength={6}
-                    className={`${inputCls} pl-9 pr-10`}
+                    className={`${inputCls} pl-10 pr-11`}
                   />
-                  <button type="button" onClick={() => setShowPassword(s => !s)} tabIndex={-1}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
-                    {showPassword ? <FiEyeOff className="w-4 h-4" /> : <FiEye className="w-4 h-4" />}
-                  </button>
+                  {passwordToggle}
                 </div>
               </div>
 
-              {error && (
-                <div className="bg-red-50 border border-red-200 text-red-600 px-3 py-2.5 rounded-xl text-sm">
-                  {error}
-                </div>
-              )}
+              {errorBox}
 
-              <button
+              <Button
                 type="submit"
+                size="lg"
                 disabled={loading || !email.trim() || !password}
-                className="w-full flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition-all text-sm"
+                className="w-full"
               >
                 {loading
-                  ? <FiLoader className="w-4 h-4 animate-spin" />
-                  : <><FiLogIn className="w-4 h-4" /> Sign In</>
+                  ? <FiLoader className="h-4 w-4 animate-spin" />
+                  : <><FiLogIn className="h-4 w-4" /> Sign in</>
                 }
-              </button>
+              </Button>
 
               {/* Switch to Signup */}
-              <p className="text-center text-sm text-gray-500 pb-2">
+              <p className="pt-1 text-center text-sm text-ink-500">
                 Don&apos;t have an account?{' '}
                 <button type="button" onClick={() => switchMode('signup')}
-                  className="text-primary-600 hover:text-primary-700 font-semibold transition-colors">
-                  Sign up here
+                  className="font-medium text-primary-600 transition-colors hover:text-primary-700">
+                  Sign up
                 </button>
               </p>
             </form>
@@ -262,102 +275,98 @@ export default function LoginModal({ isOpen, onClose, onLogin }) {
               SIGN-UP FORM (OTP flow)
               ═══════════════════════════════════════════ */}
           {mode === 'signup' && step === 'form' && (
-            <form onSubmit={handleSendOtp} className="px-6 py-5 space-y-3.5">
+            <form onSubmit={handleSendOtp} className="space-y-4 px-6 pb-7 pt-5 sm:px-8">
 
               {/* Back to Sign In */}
               <button type="button" onClick={() => switchMode('signin')}
-                className="flex items-center gap-1 text-xs text-gray-400 hover:text-gray-600 transition-colors mb-1">
-                <FiArrowLeft className="w-3.5 h-3.5" /> Back to Sign In
+                className="inline-flex items-center gap-1 text-xs font-medium text-ink-500 transition-colors hover:text-ink-900">
+                <FiArrowLeft className="h-3.5 w-3.5" /> Back to sign in
               </button>
 
               {/* Name */}
               <div>
-                <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">Full Name *</label>
+                <label className={labelCls}>Full name</label>
                 <div className="relative">
-                  <FiUser className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                  <FiUser className={iconCls} />
                   <input
                     type="text" value={name} onChange={e => setName(e.target.value)}
                     placeholder="Enter your full name" required autoFocus
-                    className={`${inputCls} pl-9`}
+                    className={`${inputCls} pl-10`}
                   />
                 </div>
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">Email Address *</label>
+                <label className={labelCls}>Email address</label>
                 <div className="relative">
-                  <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                  <FiMail className={iconCls} />
                   <input
                     type="email" value={email} onChange={e => setEmail(e.target.value)}
                     placeholder="you@example.com" required
-                    className={`${inputCls} pl-9`}
+                    className={`${inputCls} pl-10`}
                   />
                 </div>
               </div>
 
               {/* Password */}
               <div>
-                <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">
-                  Password * <span className="normal-case font-normal text-gray-400">(min 6 characters)</span>
+                <label className={labelCls}>
+                  Password <span className="font-normal text-ink-400">(min 6 characters)</span>
                 </label>
                 <div className="relative">
-                  <FiLock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                  <FiLock className={iconCls} />
                   <input
                     type={showPassword ? 'text' : 'password'} value={password}
                     onChange={e => setPassword(e.target.value)}
                     placeholder="Create a password" required minLength={6}
-                    className={`${inputCls} pl-9 pr-10`}
+                    className={`${inputCls} pl-10 pr-11`}
                   />
-                  <button type="button" onClick={() => setShowPassword(s => !s)} tabIndex={-1}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
-                    {showPassword ? <FiEyeOff className="w-4 h-4" /> : <FiEye className="w-4 h-4" />}
-                  </button>
+                  {passwordToggle}
                 </div>
               </div>
 
-              {/* College */}
-              <div>
-                <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">College / Organization</label>
-                <input
-                  type="text" value={college} onChange={e => setCollege(e.target.value)}
-                  placeholder="e.g. IIT Hyderabad, BITS Pilani"
-                  className={inputCls}
-                />
-              </div>
-
-              {/* Branch */}
-              <div>
-                <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">Branch / Field of Interest</label>
-                <select value={branch} onChange={e => setBranch(e.target.value)}
-                  className={`${inputCls} text-gray-700`}>
-                  {BRANCH_OPTIONS.map(opt => (
-                    <option key={opt.value} value={opt.value}>{opt.label}</option>
-                  ))}
-                </select>
-              </div>
-
-              {error && (
-                <div className="bg-red-50 border border-red-200 text-red-600 px-3 py-2.5 rounded-xl text-sm">
-                  {error}
+              <div className="grid gap-4 sm:grid-cols-2">
+                {/* College */}
+                <div>
+                  <label className={labelCls}>College / org</label>
+                  <input
+                    type="text" value={college} onChange={e => setCollege(e.target.value)}
+                    placeholder="e.g. IIT Hyderabad"
+                    className={inputCls}
+                  />
                 </div>
-              )}
 
-              <button
+                {/* Branch */}
+                <div>
+                  <label className={labelCls}>Field of interest</label>
+                  <select value={branch} onChange={e => setBranch(e.target.value)}
+                    className={`${inputCls} ${branch ? '' : 'text-ink-400'}`}>
+                    {BRANCH_OPTIONS.map(opt => (
+                      <option key={opt.value} value={opt.value} className="text-ink-900">{opt.label}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {errorBox}
+
+              <Button
                 type="submit"
+                size="lg"
                 disabled={loading || !email.trim() || !password || !name.trim()}
-                className="w-full flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition-all text-sm mt-1"
+                className="w-full"
               >
                 {loading
-                  ? <FiLoader className="w-4 h-4 animate-spin" />
-                  : <><FiShield className="w-4 h-4" /> Send Verification OTP</>
+                  ? <FiLoader className="h-4 w-4 animate-spin" />
+                  : <><FiShield className="h-4 w-4" /> Send verification code</>
                 }
-              </button>
+              </Button>
 
-              <p className="text-center text-xs text-gray-400 pb-1">
+              <p className="pt-1 text-center text-sm text-ink-500">
                 Already have an account?{' '}
                 <button type="button" onClick={() => switchMode('signin')}
-                  className="text-primary-600 hover:text-primary-700 font-semibold transition-colors">
+                  className="font-medium text-primary-600 transition-colors hover:text-primary-700">
                   Sign in
                 </button>
               </p>
@@ -368,58 +377,60 @@ export default function LoginModal({ isOpen, onClose, onLogin }) {
               OTP VERIFICATION (signup only)
               ═══════════════════════════════════════════ */}
           {step === 'otp' && (
-            <div className="px-6 py-5 space-y-4">
+            <div className="space-y-5 px-6 pb-7 pt-5 sm:px-8">
               <button
+                type="button"
                 onClick={() => { setStep('form'); setError('') }}
-                className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 transition-colors"
+                className="inline-flex items-center gap-1 text-sm font-medium text-ink-500 transition-colors hover:text-ink-900"
               >
-                <FiArrowLeft className="w-4 h-4" /> Back
+                <FiArrowLeft className="h-4 w-4" /> Back
               </button>
 
-              <div className="bg-primary-50 border border-primary-100 rounded-xl p-4 text-center">
-                <FiMail className="w-7 h-7 text-primary-600 mx-auto mb-2" />
-                <p className="text-gray-700 text-sm">
-                  We sent a 6-digit code to <span className="font-semibold text-gray-900">{email}</span>
-                </p>
-                <p className="text-gray-400 text-xs mt-1">Expires in 5 minutes · Check your spam folder</p>
+              <div className="flex items-center gap-3 rounded-lg border border-ink-200 bg-ink-50 px-4 py-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ink-200 bg-white text-ink-600 shadow-xs">
+                  <FiMail className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm text-ink-700">
+                    Code sent to <span className="font-mono font-medium text-ink-900">{email}</span>
+                  </p>
+                  <p className="text-xs text-ink-500">Expires in 5 minutes · Check your spam folder</p>
+                </div>
               </div>
 
-              <form onSubmit={handleOtpSubmit} className="space-y-3">
+              <form onSubmit={handleOtpSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">Verification Code</label>
+                  <label className={labelCls}>Verification code</label>
                   <input
-                    type="text" inputMode="numeric"
+                    type="text" inputMode="numeric" autoComplete="one-time-code"
                     value={otp}
                     onChange={e => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    placeholder="· · · · · ·"
+                    placeholder="000000"
                     maxLength={6} autoFocus
-                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 outline-none transition-all text-center text-2xl font-mono tracking-widest text-gray-900"
+                    className={`${inputCls} h-14 text-center font-mono text-2xl tracking-[0.5em] placeholder:text-ink-300`}
                   />
                 </div>
 
-                {error && (
-                  <div className="bg-red-50 border border-red-200 text-red-600 px-3 py-2.5 rounded-xl text-sm">
-                    {error}
-                  </div>
-                )}
+                {errorBox}
 
-                <button
+                <Button
                   type="submit"
+                  size="lg"
                   disabled={otp.length !== 6 || loading}
-                  className="w-full flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition-all text-sm"
+                  className="w-full"
                 >
                   {loading
-                    ? <FiLoader className="w-4 h-4 animate-spin" />
-                    : <><FiCheckCircle className="w-4 h-4" /> Verify & Create Account</>
+                    ? <FiLoader className="h-4 w-4 animate-spin" />
+                    : <><FiCheckCircle className="h-4 w-4" /> Verify &amp; create account</>
                   }
-                </button>
+                </Button>
 
-                <div className="text-center pb-2">
+                <div className="text-center">
                   <button
                     type="button" onClick={handleResend} disabled={loading}
-                    className="text-primary-600 hover:text-primary-700 text-sm font-medium disabled:opacity-50 transition-colors"
+                    className="text-sm text-ink-500 transition-colors hover:text-ink-900 disabled:opacity-50"
                   >
-                    Didn&apos;t receive it? Resend OTP
+                    Didn&apos;t receive it? <span className="font-medium text-primary-600">Resend code</span>
                   </button>
                 </div>
               </form>

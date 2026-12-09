@@ -1,7 +1,7 @@
 import Resources from '../../components/Resources'
 
 export const metadata = {
-  title: 'Resources - Embedded Projects Hub',
+  title: 'Resources',
   description: 'Source code, datasheets, circuit schematics, and development tools. Everything you need — no sign-up required.',
 }
 

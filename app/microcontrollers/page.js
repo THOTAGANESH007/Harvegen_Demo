@@ -1,7 +1,7 @@
 import Microcontrollers from '../../components/Microcontrollers'
 
 export const metadata = {
-  title: 'Microcontrollers - Embedded Projects Hub',
+  title: 'Microcontrollers',
   description: 'Architecture, peripherals, specs, and curated tutorials + projects for each MCU family.',
 }
 

@@ -6,18 +6,18 @@ import CloudinaryUploader from '@/components/admin/CloudinaryUploader'
 import { FiLoader } from 'react-icons/fi'
 
 const TYPE_COLORS = {
-  'source-code': 'text-blue-400',
-  'datasheet': 'text-violet-400',
-  'tool': 'text-emerald-400',
-  'link': 'text-amber-400',
-  'library': 'text-pink-400',
+  'source-code': 'bg-primary-50 text-primary-700 ring-primary-200',
+  'datasheet': 'bg-violet-50 text-violet-700 ring-violet-200',
+  'tool': 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+  'link': 'bg-amber-50 text-amber-700 ring-amber-200',
+  'library': 'bg-pink-500/10 text-pink-400 ring-pink-500/20',
 }
 
 const columns = [
-  { key: 'imageURL', label: '', render: v => v ? <img src={v} alt="" className="w-10 h-10 rounded-lg object-cover" /> : <div className="w-10 h-10 rounded-lg bg-gray-700" /> },
+  { key: 'imageURL', label: '', render: v => v ? <img src={v} alt="" className="h-9 w-9 rounded-md border border-ink-200 object-cover" /> : <div className="h-9 w-9 rounded-md border border-ink-200 bg-ink-100" /> },
   { key: 'name', label: 'Name' },
-  { key: 'type', label: 'Type', render: v => <span className={`text-xs font-bold ${TYPE_COLORS[v] || 'text-gray-400'}`}>{v}</span> },
-  { key: 'metaData', label: 'Meta', render: v => <span className="text-xs text-gray-500 truncate">{v}</span> },
+  { key: 'type', label: 'Type', render: v => <span className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium ring-1 ring-inset font-mono ${TYPE_COLORS[v] || 'bg-ink-100 text-ink-500 ring-ink-200'}`}>{v}</span> },
+  { key: 'metaData', label: 'Meta', render: v => <span className="text-xs text-ink-500 truncate">{v}</span> },
 ]
 
 function ResourceForm({ initial = {}, isNew, endpoint, headers, onSuccess, onCancel }) {
@@ -55,31 +55,31 @@ function ResourceForm({ initial = {}, isNew, endpoint, headers, onSuccess, onCan
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div><label className="block text-sm font-medium text-gray-300 mb-1.5">Name *</label>
-        <input value={form.name} onChange={e => set('name', e.target.value)} required className="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-primary-500" /></div>
+      <div><label className="mb-1.5 block text-xs font-medium text-ink-700">Name *</label>
+        <input value={form.name} onChange={e => set('name', e.target.value)} required className="w-full px-3.5 py-2.5 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400" /></div>
       <div className="grid grid-cols-2 gap-4">
-        <div><label className="block text-sm font-medium text-gray-300 mb-1.5">Type *</label>
-          <select value={form.type} onChange={e => set('type', e.target.value)} className="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-primary-500">
+        <div><label className="mb-1.5 block text-xs font-medium text-ink-700">Type *</label>
+          <select value={form.type} onChange={e => set('type', e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400">
             {['source-code', 'datasheet', 'tool', 'link', 'library'].map(t => <option key={t} value={t}>{t}</option>)}
           </select></div>
-        <div><label className="block text-sm font-medium text-gray-300 mb-1.5">Meta Data</label>
-          <input value={form.metaData} onChange={e => set('metaData', e.target.value)} placeholder="PDF · 840 pages" className="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-primary-500" /></div>
+        <div><label className="mb-1.5 block text-xs font-medium text-ink-700">Meta Data</label>
+          <input value={form.metaData} onChange={e => set('metaData', e.target.value)} placeholder="PDF · 840 pages" className="w-full px-3.5 py-2.5 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400" /></div>
       </div>
-      <div><label className="block text-sm font-medium text-gray-300 mb-1.5">Description</label>
-        <textarea value={form.description} onChange={e => set('description', e.target.value)} rows={2} className="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-primary-500 resize-none" /></div>
-      <div><label className="block text-sm font-medium text-gray-300 mb-1.5">Link / URL</label>
-        <input value={form.link} onChange={e => set('link', e.target.value)} type="url" placeholder="https://..." className="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-primary-500" /></div>
-      <div><label className="block text-sm font-medium text-gray-300 mb-1.5">Tags (comma-separated)</label>
-        <input value={form.tags} onChange={e => set('tags', e.target.value)} className="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-primary-500" /></div>
+      <div><label className="mb-1.5 block text-xs font-medium text-ink-700">Description</label>
+        <textarea value={form.description} onChange={e => set('description', e.target.value)} rows={2} className="w-full px-3.5 py-2.5 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 resize-none focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400" /></div>
+      <div><label className="mb-1.5 block text-xs font-medium text-ink-700">Link / URL</label>
+        <input value={form.link} onChange={e => set('link', e.target.value)} type="url" placeholder="https://..." className="w-full px-3.5 py-2.5 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400" /></div>
+      <div><label className="mb-1.5 block text-xs font-medium text-ink-700">Tags (comma-separated)</label>
+        <input value={form.tags} onChange={e => set('tags', e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400" /></div>
       <CloudinaryUploader label="Image" folder="harvegen/resources" current={form.imageURL} onUpload={url => set('imageURL', url)} />
       <label className="flex items-center gap-3 cursor-pointer">
         <input type="checkbox" checked={form.featured} onChange={e => set('featured', e.target.checked)} className="w-4 h-4 accent-primary-600" />
-        <span className="text-sm text-gray-300">Featured</span>
+        <span className="text-sm text-ink-700">Featured</span>
       </label>
-      {error && <p className="text-red-400 text-sm bg-red-900/20 px-4 py-3 rounded-xl">{error}</p>}
+      {error && <p className="flex items-center gap-2 rounded-lg bg-red-50 px-3.5 py-3 text-sm text-red-700 ring-1 ring-inset ring-red-200">{error}</p>}
       <div className="flex gap-3">
-        <button type="button" onClick={onCancel} className="flex-1 px-6 py-2.5 bg-gray-800 text-gray-300 rounded-xl text-sm hover:bg-gray-700 transition-colors">Cancel</button>
-        <button type="submit" disabled={loading} className="flex-1 px-6 py-2.5 bg-primary-600 text-white rounded-xl text-sm font-semibold hover:bg-primary-700 flex items-center justify-center gap-2 disabled:opacity-60">
+        <button type="button" onClick={onCancel} className="flex-1 inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-ink-300 bg-white px-4 text-sm font-medium text-ink-800 transition-colors hover:bg-ink-100 hover:text-ink-900">Cancel</button>
+        <button type="submit" disabled={loading} className="flex-1 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-700 disabled:opacity-60">
           {loading && <FiLoader className="w-4 h-4 animate-spin" />} {isNew ? 'Create' : 'Save'}
         </button>
       </div>

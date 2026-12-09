@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { FiImage } from 'react-icons/fi'
 
 export function Image({ 
   src, 
@@ -21,8 +22,8 @@ export function Image({
         alt={alt}
         width={width}
         height={height}
-        className={`w-full h-full object-cover transition-all duration-300 ${
-          isLoaded ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
+        className={`h-full w-full object-cover transition-opacity duration-300 ${
+          isLoaded ? 'opacity-100' : 'opacity-0'
         } ${hasError ? 'hidden' : ''}`}
         onLoad={() => setIsLoaded(true)}
         onError={() => setHasError(true)}
@@ -30,10 +31,11 @@ export function Image({
         {...props}
       />
       {!isLoaded && !hasError && (
-        <div className="absolute inset-0 bg-gray-100 animate-pulse" />
+        <div className="absolute inset-0 animate-pulse bg-ink-100" />
       )}
       {hasError && (
-        <div className="absolute inset-0 bg-gray-100 flex items-center justify-center text-gray-400 text-sm">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-ink-50 text-xs font-medium text-ink-400">
+          <FiImage className="h-5 w-5" aria-hidden />
           Image not available
         </div>
       )}
@@ -43,11 +45,11 @@ export function Image({
 
 export function ProjectImage({ src, alt, className, ...props }) {
   return (
-    <div className="h-[140px] bg-gradient-to-br from-blue-50 to-blue-100 shadow-sm flex items-center justify-center overflow-hidden">
+    <div className="flex h-[140px] items-center justify-center overflow-hidden border-b border-ink-200 bg-ink-50">
       <Image 
         src={src} 
         alt={alt} 
-        className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+        className="h-full w-full"
         {...props}
       />
     </div>
@@ -56,11 +58,11 @@ export function ProjectImage({ src, alt, className, ...props }) {
 
 export function TutorialImage({ src, alt, className, ...props }) {
   return (
-    <div className="w-full h-32 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg mb-4 overflow-hidden">
+    <div className="mb-4 h-32 w-full overflow-hidden rounded-lg border border-ink-200 bg-ink-50">
       <Image 
         src={src} 
         alt={alt} 
-        className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+        className="h-full w-full"
         {...props}
       />
     </div>

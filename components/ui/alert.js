@@ -1,34 +1,31 @@
 import React from 'react'
-import { CheckCircle2, Info, AlertTriangle, XCircle } from 'lucide-react'
+import { FiCheckCircle, FiInfo, FiAlertTriangle, FiXCircle } from 'react-icons/fi'
 
-const Alert = React.forwardRef(({ className = "", variant = "default", ...props }, ref) => {
-  const variants = {
-    default: "bg-gray-50 border-gray-200 text-gray-900",
-    success: "bg-green-50 border-green-200 text-green-900",
-    info: "bg-blue-50 border-blue-200 text-blue-900",
-    warning: "bg-yellow-50 border-yellow-200 text-yellow-900",
-    destructive: "bg-red-50 border-red-200 text-red-900",
-  }
+const VARIANTS = {
+  default: { box: 'bg-white ring-ink-200', icon: 'text-ink-500', Icon: FiInfo },
+  success: { box: 'bg-emerald-50 ring-emerald-200', icon: 'text-emerald-600', Icon: FiCheckCircle },
+  info: { box: 'bg-primary-50 ring-primary-200', icon: 'text-primary-600', Icon: FiInfo },
+  warning: { box: 'bg-amber-50 ring-amber-200', icon: 'text-amber-600', Icon: FiAlertTriangle },
+  destructive: { box: 'bg-red-50 ring-red-200', icon: 'text-red-600', Icon: FiXCircle },
+}
+// Aliases kept for callers that pass these names
+VARIANTS.error = VARIANTS.destructive
+VARIANTS.danger = VARIANTS.destructive
 
-  const icons = {
-    default: Info,
-    success: CheckCircle2,
-    info: Info,
-    warning: AlertTriangle,
-    destructive: XCircle,
-  }
-
-  const Icon = icons[variant] || icons.default
+const Alert = React.forwardRef(({ className = "", variant = "default", children, ...props }, ref) => {
+  const v = VARIANTS[variant] || VARIANTS.default
+  const Icon = v.Icon
 
   return (
     <div
       ref={ref}
-      className={`relative flex gap-3 rounded-lg border p-4 ${variants[variant]} ${className}`}
+      role="alert"
+      className={`relative flex gap-3 rounded-lg p-4 text-ink-800 ring-1 ring-inset ${v.box} ${className}`}
       {...props}
     >
-      <Icon className="h-5 w-5 flex-shrink-0 mt-0.5" />
-      <div className="flex-1">
-        {props.children}
+      <Icon className={`mt-0.5 h-4 w-4 flex-shrink-0 ${v.icon}`} aria-hidden />
+      <div className="min-w-0 flex-1">
+        {children}
       </div>
     </div>
   )
@@ -38,7 +35,7 @@ Alert.displayName = "Alert"
 const AlertTitle = React.forwardRef(({ className = "", ...props }, ref) => (
   <h5
     ref={ref}
-    className={`mb-1 font-medium leading-none tracking-tight ${className}`}
+    className={`mb-1 text-sm font-semibold leading-5 text-ink-900 ${className}`}
     {...props}
   />
 ))
@@ -47,7 +44,7 @@ AlertTitle.displayName = "AlertTitle"
 const AlertDescription = React.forwardRef(({ className = "", ...props }, ref) => (
   <div
     ref={ref}
-    className={`text-sm opacity-90 ${className}`}
+    className={`text-sm leading-relaxed text-ink-600 ${className}`}
     {...props}
   />
 ))

@@ -4,15 +4,15 @@ import AdminTable from '@/components/admin/AdminTable'
 import ProjectForm from '@/components/admin/ProjectForm'
 
 const columns = [
-  { key: 'imageURL', label: '', render: (v) => v ? <img src={v} alt="" className="w-10 h-10 rounded-lg object-cover" /> : <div className="w-10 h-10 rounded-lg bg-gray-700" /> },
+  { key: 'imageURL', label: '', render: (v) => v ? <img src={v} alt="" className="h-9 w-9 rounded-md border border-ink-200 object-cover" /> : <div className="h-9 w-9 rounded-md border border-ink-200 bg-ink-100" /> },
   { key: 'title', label: 'Title' },
-  { key: 'slug', label: 'Slug', render: v => <span className="font-mono text-xs text-gray-500">{v}</span> },
+  { key: 'slug', label: 'Slug', className: 'hidden 2xl:table-cell', render: v => <span className="font-mono text-xs text-ink-500">{v}</span> },
   { key: 'difficulty', label: 'Difficulty', render: v => {
-    const colors = { beginner: 'text-emerald-400 bg-emerald-900/30', intermediate: 'text-amber-400 bg-amber-900/30', advanced: 'text-red-400 bg-red-900/30' }
-    return <span className={`px-2 py-1 rounded-lg text-xs font-bold ${colors[v] || 'text-gray-400 bg-gray-800'}`}>{v}</span>
+    const colors = { beginner: 'bg-emerald-50 text-emerald-700 ring-emerald-200', intermediate: 'bg-amber-50 text-amber-700 ring-amber-200', advanced: 'bg-red-50 text-red-700 ring-red-200' }
+    return <span className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium ring-1 ring-inset capitalize ${colors[v] || 'bg-ink-100 text-ink-500 ring-ink-200'}`}>{v}</span>
   }},
   { key: 'mcu', label: 'MCU' },
-  { key: 'featured', label: 'Featured', render: v => <span className={`text-xs ${v ? 'text-emerald-400' : 'text-gray-600'}`}>{v ? '★ Yes' : 'No'}</span> },
+  { key: 'featured', label: 'Featured', render: v => (v ? <span className="inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200">Featured</span> : <span className="text-xs text-ink-500">—</span>) },
 ]
 
 export default function AdminProjectsPage() {

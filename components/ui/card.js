@@ -1,11 +1,16 @@
 'use client'
 
-import * as React from 'react'
 
-export function Card({ children, className, ...props }) {
+const cx = (...c) => c.filter(Boolean).join(' ')
+
+export function Card({ children, className, interactive = true, ...props }) {
   return (
-    <div 
-      className={`bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:border-primary-500 hover:-translate-y-1 transition-all duration-300 ${className || ''}`}
+    <div
+      className={cx(
+        'group overflow-hidden rounded-xl border border-ink-200 bg-white shadow-card',
+        interactive && 'transition-[box-shadow,border-color] duration-200 hover:border-ink-300 hover:shadow-card-hover',
+        className
+      )}
       {...props}
     >
       {children}
@@ -15,7 +20,7 @@ export function Card({ children, className, ...props }) {
 
 export function CardHeader({ children, className, ...props }) {
   return (
-    <div className={`p-6 pb-0 ${className || ''}`} {...props}>
+    <div className={cx('p-5 pb-0', className)} {...props}>
       {children}
     </div>
   )
@@ -23,7 +28,7 @@ export function CardHeader({ children, className, ...props }) {
 
 export function CardContent({ children, className, ...props }) {
   return (
-    <div className={`p-6 ${className || ''}`} {...props}>
+    <div className={cx('p-5', className)} {...props}>
       {children}
     </div>
   )
@@ -31,7 +36,7 @@ export function CardContent({ children, className, ...props }) {
 
 export function CardFooter({ children, className, ...props }) {
   return (
-    <div className={`p-6 pt-0 border-t border-gray-100 ${className || ''}`} {...props}>
+    <div className={cx('border-t border-ink-100 px-5 py-3.5', className)} {...props}>
       {children}
     </div>
   )
@@ -39,7 +44,7 @@ export function CardFooter({ children, className, ...props }) {
 
 export function CardTitle({ children, className, ...props }) {
   return (
-    <h3 className={`font-bold text-lg text-gray-900 mb-2 group-hover:text-primary-600 transition-colors ${className || ''}`} {...props}>
+    <h3 className={cx('mb-1.5 text-base font-semibold text-ink-900 transition-colors group-hover:text-primary-700', className)} {...props}>
       {children}
     </h3>
   )
@@ -47,7 +52,7 @@ export function CardTitle({ children, className, ...props }) {
 
 export function CardDescription({ children, className, ...props }) {
   return (
-    <p className={`text-gray-600 text-sm leading-relaxed ${className || ''}`} {...props}>
+    <p className={cx('text-sm leading-relaxed text-ink-500', className)} {...props}>
       {children}
     </p>
   )

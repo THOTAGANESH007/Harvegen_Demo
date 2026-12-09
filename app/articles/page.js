@@ -1,7 +1,7 @@
 import Articles from '@/components/Articles'
 
 export const metadata = {
-  title: 'Articles - Harvegen',
+  title: 'Articles',
   description: 'Explore comprehensive articles on embedded systems, microcontrollers, RTOS, and more.',
 }
 

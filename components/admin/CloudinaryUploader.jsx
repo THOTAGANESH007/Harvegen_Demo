@@ -67,13 +67,13 @@ export default function CloudinaryUploader({ onUpload, folder = 'harvegen', curr
 
   return (
     <div className="space-y-3">
-      {label && <label className="block text-sm font-medium text-gray-300">{label}</label>}
+      {label && <label className="mb-1.5 block text-xs font-medium text-ink-700">{label}</label>}
 
       <div
         onDrop={handleDrop}
         onDragOver={(e) => e.preventDefault()}
         onClick={() => inputRef.current?.click()}
-        className="relative border-2 border-dashed border-gray-700 rounded-xl p-6 cursor-pointer hover:border-primary-500 transition-colors group"
+        className="group relative cursor-pointer rounded-lg border border-dashed border-ink-300 bg-ink-50/60 p-6 transition-colors hover:border-primary-300 hover:bg-ink-50"
       >
         <input
           ref={inputRef}
@@ -85,38 +85,38 @@ export default function CloudinaryUploader({ onUpload, folder = 'harvegen', curr
 
         {preview ? (
           <div className="relative">
-            <img src={preview} alt="Preview" className="w-full h-40 object-cover rounded-lg" />
+            <img src={preview} alt="Preview" className="h-40 w-full rounded-md object-cover" />
             <button
               type="button"
               onClick={(e) => { e.stopPropagation(); setPreview(''); onUpload('') }}
-              className="absolute top-2 right-2 w-7 h-7 bg-red-600 rounded-full flex items-center justify-center text-white hover:bg-red-700 transition-colors"
+              className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-md border border-white/20 bg-ink-950/50 text-white backdrop-blur transition-colors hover:bg-red-600 hover:text-white"
             >
               <FiX className="w-4 h-4" />
             </button>
           </div>
         ) : (
           <div className="text-center py-4">
-            <FiUploadCloud className="w-10 h-10 text-gray-600 mx-auto mb-3 group-hover:text-primary-500 transition-colors" />
-            <p className="text-gray-400 text-sm">
-              Drag & drop an image here, or <span className="text-primary-400 font-medium">click to browse</span>
+            <FiUploadCloud className="mx-auto mb-3 h-8 w-8 text-ink-500 transition-colors group-hover:text-ink-700" />
+            <p className="text-ink-500 text-sm">
+              Drag & drop an image here, or <span className="text-primary-600 font-medium">click to browse</span>
             </p>
-            <p className="text-gray-600 text-xs mt-1">JPG, PNG, WebP · Max 5 MB</p>
+            <p className="text-ink-500 text-xs mt-1">JPG, PNG, WebP · Max 5 MB</p>
           </div>
         )}
 
         {loading && (
-          <div className="absolute inset-0 bg-gray-900/70 flex items-center justify-center rounded-xl">
-            <FiLoader className="w-8 h-8 text-primary-400 animate-spin" />
+          <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-white/70">
+            <FiLoader className="h-6 w-6 animate-spin text-ink-700" />
           </div>
         )}
       </div>
 
       {success && (
-        <div className="flex items-center gap-2 text-emerald-400 text-sm">
+        <div className="flex items-center gap-2 text-emerald-700 text-sm">
           <FiCheck className="w-4 h-4" /> Uploaded to Cloudinary successfully
         </div>
       )}
-      {error && <p className="text-red-400 text-sm">{error}</p>}
+      {error && <p className="text-sm text-red-700">{error}</p>}
     </div>
   )
 }

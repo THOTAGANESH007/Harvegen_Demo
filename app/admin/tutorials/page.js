@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useUser } from '@/context/UserContext'
 import TutorialForm from '@/components/admin/TutorialForm'
-import { FiPlus, FiEdit2, FiTrash2, FiLoader, FiMenu, FiSave, FiChevronDown } from 'react-icons/fi'
+import { FiPlus, FiEdit2, FiTrash2, FiLoader, FiMenu, FiSave } from 'react-icons/fi'
 
 export default function AdminTutorialsPage() {
   const { user, hydrated } = useUser()
@@ -104,19 +104,19 @@ export default function AdminTutorialsPage() {
   }
 
   return (
-    <div className="p-6 max-w-5xl mx-auto">
+    <div className="max-w-5xl">
       {/* Header */}
-      <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-ink-200 pb-6">
         <div>
-          <h1 className="text-2xl font-bold text-white">Tutorial Modules</h1>
-          <p className="text-gray-400 text-sm mt-0.5">Drag rows to reorder modules within a course.</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink-900">Tutorial Modules</h1>
+          <p className="text-ink-500 text-sm mt-0.5">Drag rows to reorder modules within a course.</p>
         </div>
         <div className="flex items-center gap-3 flex-wrap">
           {orderChanged && (
             <button
               onClick={saveOrder}
               disabled={saving}
-              className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold transition-colors"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-ink-300 bg-white px-3.5 text-sm font-medium text-ink-800 transition-colors hover:bg-ink-100 hover:text-ink-900 disabled:opacity-40"
             >
               {saving ? <FiLoader className="w-4 h-4 animate-spin" /> : <FiSave className="w-4 h-4" />}
               Save Order
@@ -124,26 +124,26 @@ export default function AdminTutorialsPage() {
           )}
           <button
             onClick={() => setEditing('new')}
-            className="flex items-center gap-2 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-sm font-semibold transition-colors"
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary-600 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-700 disabled:opacity-60"
           >
             <FiPlus className="w-4 h-4" /> Add Module
           </button>
         </div>
       </div>
 
-      {error && <div className="bg-red-900/30 border border-red-500/50 text-red-400 p-3 rounded-lg text-sm mb-4">{error}</div>}
+      {error && <div className="flex items-center gap-2 rounded-lg bg-red-50 px-3.5 py-3 text-sm text-red-700 ring-1 ring-inset ring-red-200 mb-4">{error}</div>}
 
       {/* Course filter tabs */}
       {courses.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-6 pb-4 border-b border-gray-800">
+        <div className="mb-6 flex flex-wrap gap-2">
           {courses.map(c => (
             <button
               key={c.slug}
               onClick={() => setActiveCourse(c.slug)}
-              className={`px-4 py-1.5 rounded-full text-sm font-semibold border transition-all ${
+              className={`h-8 rounded-lg border px-3 text-sm font-medium transition-colors ${
                 activeCourse === c.slug
-                  ? 'bg-primary-600 text-white border-primary-600'
-                  : 'bg-gray-900 text-gray-400 border-gray-700 hover:border-primary-500 hover:text-white'
+                  ? 'border-ink-300 bg-ink-100 text-ink-900'
+                  : 'border-ink-200 bg-white text-ink-500 hover:border-ink-300 hover:text-ink-900'
               }`}
             >
               {c.name}
@@ -153,23 +153,23 @@ export default function AdminTutorialsPage() {
       )}
 
       {/* Module list */}
-      <div className="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden">
+      <div className="bg-white border border-ink-200 rounded-xl overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-32">
-            <FiLoader className="w-6 h-6 animate-spin text-gray-500" />
+            <FiLoader className="w-6 h-6 animate-spin text-ink-500" />
           </div>
         ) : tutorials.length === 0 ? (
-          <p className="text-center text-gray-500 py-12 text-sm">No modules for this course yet.</p>
+          <p className="text-center text-ink-500 py-12 text-sm">No modules for this course yet.</p>
         ) : (
           <table className="w-full">
-            <thead className="border-b border-gray-800">
+            <thead className="border-b border-ink-200">
               <tr>
                 <th className="w-10 px-3 py-3" />
-                <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase">#</th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase">Module Title</th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase">Articles</th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase">Slug</th>
-                <th className="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-right">Actions</th>
+                <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide text-ink-500">#</th>
+                <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide text-ink-500">Module Title</th>
+                <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide text-ink-500">Articles</th>
+                <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide text-ink-500">Slug</th>
+                <th className="px-4 py-3 text-right text-xs font-medium uppercase tracking-wide text-ink-500">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -181,27 +181,27 @@ export default function AdminTutorialsPage() {
                   onDragEnter={() => onDragEnter(idx)}
                   onDragEnd={onDragEnd}
                   onDragOver={e => e.preventDefault()}
-                  className="border-b border-gray-800/50 hover:bg-gray-800/40 transition-colors cursor-grab active:cursor-grabbing group"
+                  className="border-b border-ink-200 last:border-0 hover:bg-ink-50 transition-colors cursor-grab active:cursor-grabbing group"
                 >
-                  <td className="px-3 py-3 text-gray-600 group-hover:text-gray-400">
+                  <td className="px-3 py-3 text-ink-500 group-hover:text-ink-600">
                     <FiMenu className="w-4 h-4" />
                   </td>
-                  <td className="px-4 py-3 text-gray-500 text-sm">{idx + 1}</td>
-                  <td className="px-4 py-3 font-semibold text-white">{tut.title}</td>
-                  <td className="px-4 py-3 text-gray-400 text-sm">{tut.articles?.length || 0} articles</td>
-                  <td className="px-4 py-3 text-gray-500 font-mono text-xs">{tut.slug}</td>
+                  <td className="px-4 py-3 text-ink-500 text-sm">{idx + 1}</td>
+                  <td className="px-4 py-3 font-medium text-ink-900">{tut.title}</td>
+                  <td className="px-4 py-3 text-ink-500 text-sm">{tut.articles?.length || 0} articles</td>
+                  <td className="px-4 py-3 text-ink-500 font-mono text-xs">{tut.slug}</td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => setEditing(tut)}
-                        className="p-1.5 text-gray-400 hover:text-primary-400 hover:bg-primary-900/20 rounded-lg transition-colors"
+                        className="rounded-md p-1.5 text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-900"
                         title="Edit"
                       >
                         <FiEdit2 className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => setDeleteTarget(tut)}
-                        className="p-1.5 text-gray-400 hover:text-red-400 hover:bg-red-900/20 rounded-lg transition-colors"
+                        className="rounded-md p-1.5 text-ink-500 transition-colors hover:bg-red-50 hover:text-red-600"
                         title="Delete"
                       >
                         <FiTrash2 className="w-4 h-4" />
@@ -217,9 +217,9 @@ export default function AdminTutorialsPage() {
 
       {/* Edit / Add Modal */}
       {editing !== null && (
-        <div className="fixed inset-0 bg-black/60 z-50 flex items-start justify-center p-4 overflow-y-auto">
-          <div className="bg-gray-900 border border-gray-700 rounded-2xl p-6 w-full max-w-2xl shadow-2xl my-8">
-            <h2 className="text-white font-bold text-lg mb-5">
+        <div className="fixed inset-0 bg-ink-950/40 backdrop-blur-sm z-50 flex items-start justify-center p-4 overflow-y-auto">
+          <div className="bg-white border border-ink-200 rounded-xl p-6 w-full max-w-2xl shadow-card-hover my-8">
+            <h2 className="mb-5 text-base font-semibold text-ink-900">
               {editing === 'new' ? 'Add Module' : `Edit: ${editing.title}`}
             </h2>
             <TutorialForm
@@ -236,19 +236,19 @@ export default function AdminTutorialsPage() {
 
       {/* Delete Confirm Modal */}
       {deleteTarget && (
-        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div className="bg-gray-900 border border-gray-700 rounded-2xl p-6 w-full max-w-sm shadow-2xl">
-            <h2 className="text-white font-bold text-base mb-2">Delete Module?</h2>
-            <p className="text-gray-400 text-sm mb-1">
-              <span className="text-white font-semibold">{deleteTarget.title}</span>
+        <div className="fixed inset-0 bg-ink-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white border border-ink-200 rounded-xl p-6 w-full max-w-sm shadow-card-hover">
+            <h2 className="mb-2 text-base font-semibold text-ink-900">Delete Module?</h2>
+            <p className="text-ink-500 text-sm mb-1">
+              <span className="text-ink-900 font-semibold">{deleteTarget.title}</span>
             </p>
-            <p className="text-gray-500 text-sm mb-6">Articles mapped to this module will not be deleted, but they will become unlinked.</p>
+            <p className="text-ink-500 text-sm mb-6">Articles mapped to this module will not be deleted, but they will become unlinked.</p>
             <div className="flex justify-end gap-3">
-              <button onClick={() => setDeleteTarget(null)} className="px-4 py-2 text-gray-400 hover:bg-gray-800 rounded-xl text-sm">Cancel</button>
+              <button onClick={() => setDeleteTarget(null)} className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-ink-300 bg-white px-3.5 text-sm font-medium text-ink-800 transition-colors hover:bg-ink-100 hover:text-ink-900 disabled:opacity-40">Cancel</button>
               <button
                 onClick={handleDelete}
                 disabled={deleteLoading}
-                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold flex items-center gap-2"
+                className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-red-600 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-red-500 disabled:opacity-60"
               >
                 {deleteLoading ? <FiLoader className="w-4 h-4 animate-spin" /> : <FiTrash2 className="w-4 h-4" />}
                 Delete

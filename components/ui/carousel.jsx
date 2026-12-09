@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi"
 import useEmblaCarousel from "embla-carousel-react"
 
 const Carousel = React.forwardRef(({ options, plugins, ...props }, ref) => {
@@ -43,11 +43,13 @@ const CarouselPrevious = React.forwardRef(({ className, onClick, ...props }, ref
   return (
     <button
       ref={ref}
+      type="button"
+      aria-label="Previous slide"
       onClick={onClick}
-      className={`absolute left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/20 hover:scale-110 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${className || ""}`}
+      className={`absolute left-4 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-ink-950/50 text-white backdrop-blur-sm transition-colors hover:bg-ink-950/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 disabled:cursor-not-allowed disabled:opacity-40 ${className || ""}`}
       {...props}
     >
-      <ChevronLeft className="w-6 h-6" />
+      <FiChevronLeft className="h-5 w-5" />
     </button>
   )
 })
@@ -57,11 +59,13 @@ const CarouselNext = React.forwardRef(({ className, onClick, ...props }, ref) =>
   return (
     <button
       ref={ref}
+      type="button"
+      aria-label="Next slide"
       onClick={onClick}
-      className={`absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/20 hover:scale-110 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${className || ""}`}
+      className={`absolute right-4 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-ink-950/50 text-white backdrop-blur-sm transition-colors hover:bg-ink-950/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 disabled:cursor-not-allowed disabled:opacity-40 ${className || ""}`}
       {...props}
     >
-      <ChevronRight className="w-6 h-6" />
+      <FiChevronRight className="h-5 w-5" />
     </button>
   )
 })
