@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'STM32 Simulator | Harvegen',
+  title: 'STM32 Simulator',
   description: 'Professional STM32 microcontroller simulator — write C code and simulate in real-time.',
 }
 

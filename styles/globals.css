@@ -2,119 +2,182 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom styles */
+/* ─────────────────────────────────────────────────────────────
+   Base
+   ───────────────────────────────────────────────────────────── */
 @layer base {
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
   }
-  
+
   body {
-    @apply bg-white text-slate-900;
-    font-size: 16px;
-    line-height: 1.6;
+    @apply bg-white text-ink-900 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }
 
-  *, *::before, *::after {
-    box-sizing: border-box;
+  h1, h2, h3, h4 {
+    @apply tracking-tight text-ink-900;
+    text-wrap: balance;
   }
-  
-  /* Stylish font stack */
-  :root {
-    --font-display: 'Inter', 'Georgia', serif;
-    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
-    --font-sans: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --font-size-base: 16px;
+
+  p {
+    text-wrap: pretty;
   }
-  
-  * {
-    font-family: var(--font-sans);
+
+  ::selection {
+    @apply bg-primary-100 text-primary-900;
   }
-  
-  .font-display {
-    font-family: var(--font-display);
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-white;
   }
-  
-  .font-mono {
-    font-family: var(--font-mono);
+
+  code, kbd, pre, samp {
+    @apply font-mono;
   }
 }
 
+/* ─────────────────────────────────────────────────────────────
+   Components — small, reusable class recipes
+   ───────────────────────────────────────────────────────────── */
 @layer components {
+  /* Eyebrow label above section headings */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary-600;
+  }
+
+  /* Neutral bordered surface used for cards */
+  .surface {
+    @apply rounded-xl border border-ink-200 bg-white shadow-card;
+  }
+
+  .surface-interactive {
+    @apply rounded-xl border border-ink-200 bg-white shadow-card transition-[box-shadow,border-color,transform] duration-200 hover:border-ink-300 hover:shadow-card-hover;
+  }
+
+  /* Tag / chip */
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-md border border-ink-200 bg-ink-50 px-2 py-0.5 text-xs font-medium text-ink-600;
+  }
+
+  /* Form controls */
+  .input {
+    @apply block w-full rounded-lg border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-xs placeholder:text-ink-400 transition focus:border-primary-500 focus:outline-none focus:ring-4 focus:ring-primary-500/10;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink-700;
+  }
+
+  /* Legacy helpers kept for backwards compatibility */
   .btn-primary {
-    @apply bg-primary-600 text-white font-semibold px-4 py-2 rounded-md shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-primary-700;
   }
-  
+
   .btn-secondary {
-    @apply bg-white text-primary-700 border border-primary-200 font-semibold px-4 py-2 rounded-md hover:bg-primary-50 transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ink-200 bg-white px-4 py-2 text-sm font-semibold text-ink-700 shadow-xs transition hover:bg-ink-50;
   }
-  
+
   .card {
-    @apply bg-white border border-gray-200 rounded-lg p-6 hover:shadow-card-hover hover:-translate-y-1 transition-all duration-200;
+    @apply surface-interactive p-6;
   }
-  
+
   .gradient-text {
-    @apply bg-gradient-to-r from-primary-500 via-primary-600 to-primary-700 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-primary-600 to-sky-500 bg-clip-text text-transparent;
   }
-  
+
   .glass {
-    @apply bg-white/80 backdrop-blur-sm border border-gray-100;
+    @apply border border-white/60 bg-white/70 backdrop-blur-md;
   }
 }
 
+/* ─────────────────────────────────────────────────────────────
+   Utilities
+   ───────────────────────────────────────────────────────────── */
 @layer utilities {
-  .text-clamp {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  /* Subtle engineering grid used behind heroes */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(16 24 40 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(16 24 40 / 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
-  
-  .line-clamp-1 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
+
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
-  
+
+  .bg-dots {
+    background-image: radial-gradient(rgb(16 24 40 / 0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent);
+    mask-image: linear-gradient(to bottom, black 40%, transparent);
+  }
+
+  .mask-radial {
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+
+  .text-clamp,
   .line-clamp-2 {
-    overflow: hidden;
     display: -webkit-box;
-    -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-  }
-  
-  .line-clamp-3 {
-    overflow: hidden;
-    display: -webkit-box;
     -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
     -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }
 
-/* Toast notification styles */
+/* ─────────────────────────────────────────────────────────────
+   Toast (used by the contact form)
+   ───────────────────────────────────────────────────────────── */
 #toast {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  background: rgba(15, 23, 42, 0.95);
-  border: 1px solid rgba(37, 99, 235, 0.3);
+  background: #101828;
   color: white;
-  padding: 16px 20px;
-  border-radius: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  transform: translateY(100px);
+  gap: 10px;
+  transform: translateY(16px);
   opacity: 0;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 9999;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  font-size: 0.95rem;
+  box-shadow: 0 12px 24px -8px rgb(16 24 40 / 0.35);
+  font-size: 0.875rem;
   font-weight: 500;
 }
 
@@ -123,79 +186,36 @@
   opacity: 1;
 }
 
-/* Custom scrollbar — light theme compatible */
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+  background: #d0d5dd;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #98a1b0;
+  background-clip: content-box;
 }
 
-/* Hero Banner Animations */
-@keyframes slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes pulse-slow {
-  0%, 100% {
-    opacity: 0.5;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.1);
-  }
-}
-
-.animate-slide-up {
-  animation: slide-up 0.8s ease-out forwards;
-}
-
-.animate-fade-in {
-  animation: fade-in 1s ease-out forwards;
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 4s ease-in-out infinite;
-}
-
-/* Hide footer and bottom nav on tutorial detail pages */
-.tutorial-page + footer,
-.tutorial-page ~ footer,
+/* Hide footer and bottom nav on tutorial reader pages */
 body:has(.tutorial-page) footer,
-.tutorial-page + * + footer,
-body:has(.tutorial-page) + footer {
-  display: none !important;
-}
-
-.tutorial-page + * + #bottom-nav,
 body:has(.tutorial-page) #bottom-nav {
   display: none !important;
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { FiLoader, FiPlus, FiTrash2, FiCode, FiChevronUp, FiChevronDown } from 'react-icons/fi'
+import { FiLoader, FiPlus, FiTrash2, FiCode, FiChevronUp, FiChevronDown, FiCheckSquare, FiTag, FiFileText, FiFlag, FiTarget, FiLink, FiAlertCircle } from 'react-icons/fi'
 import Editor from '@monaco-editor/react'
 
 const DIFFICULTIES = ['Beginner', 'Intermediate', 'Advanced']
@@ -10,13 +10,13 @@ const DIFFICULTIES = ['Beginner', 'Intermediate', 'Advanced']
 function StringListBuilder({ label, items, onAdd, onRemove, onChange, placeholder, helpText }) {
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between border-b border-gray-700 pb-2">
+      <div className="flex items-center justify-between border-b border-ink-200 pb-2">
         <div>
-          <h3 className="text-sm font-semibold text-white">{label}</h3>
-          {helpText && <p className="text-xs text-gray-400 mt-0.5">{helpText}</p>}
+          <h3 className="text-sm font-semibold text-ink-900">{label}</h3>
+          {helpText && <p className="text-xs text-ink-500 mt-0.5">{helpText}</p>}
         </div>
         <button type="button" onClick={onAdd}
-          className="flex items-center gap-1.5 px-2 py-1 bg-primary-600/20 text-primary-400 rounded-md text-xs hover:bg-primary-600/30 transition-colors">
+          className="inline-flex h-7 items-center gap-1.5 rounded-md border border-ink-300 bg-white px-2.5 text-xs font-medium text-ink-800 transition-colors hover:bg-ink-100 hover:text-ink-900">
           <FiPlus className="w-3 h-3" /> Add
         </button>
       </div>
@@ -27,10 +27,10 @@ function StringListBuilder({ label, items, onAdd, onRemove, onChange, placeholde
               value={item}
               onChange={e => onChange(idx, e.target.value)}
               placeholder={placeholder}
-              className="flex-1 px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:border-primary-500 transition-colors"
+              className="flex-1 px-3 py-2 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 transition-colors focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400"
             />
             <button type="button" onClick={() => onRemove(idx)} disabled={items.length === 1}
-              className="p-2 text-red-400 hover:text-red-300 hover:bg-red-900/30 rounded disabled:opacity-30 transition-colors">
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-ink-500 transition-colors hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-30">
               <FiTrash2 className="w-4 h-4" />
             </button>
           </div>
@@ -159,34 +159,34 @@ export default function ArticleForm({ initial = {}, isNew, endpoint, headers, on
     }
   }
 
-  const input = "w-full px-4 py-2.5 bg-gray-800 border border-gray-600 rounded-xl text-white text-sm focus:outline-none focus:border-primary-500 transition-colors"
-  const section = "border-t border-gray-700 pt-6 space-y-4"
-  const sectionTitle = "text-sm font-bold text-white uppercase tracking-wider"
+  const input = "w-full px-3.5 py-2.5 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 transition-colors focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400"
+  const section = "border-t border-ink-200 pt-6 space-y-4"
+  const sectionTitle = "flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-ink-800"
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
 
       {/* ── Meta ── */}
       <div>
-        <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wide">Article Title *</label>
+        <label className="mb-1.5 block text-xs font-medium text-ink-700">Article Title *</label>
         <input value={form.title} onChange={e => set('title', e.target.value)} required className={input} />
       </div>
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wide">Difficulty *</label>
+          <label className="mb-1.5 block text-xs font-medium text-ink-700">Difficulty *</label>
           <select value={form.difficulty} onChange={e => set('difficulty', e.target.value)} className={input}>
             {DIFFICULTIES.map(d => <option key={d}>{d}</option>)}
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wide">Duration *</label>
+          <label className="mb-1.5 block text-xs font-medium text-ink-700">Duration *</label>
           <input value={form.time} onChange={e => set('time', e.target.value)} placeholder="e.g. 25 min" required className={input} />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wide">Article Description *</label>
+        <label className="mb-1.5 block text-xs font-medium text-ink-700">Article Description *</label>
         <textarea
           value={form.description}
           onChange={e => set('description', e.target.value)}
@@ -199,7 +199,7 @@ export default function ArticleForm({ initial = {}, isNew, endpoint, headers, on
 
       {/* ── What You'll Learn ── */}
       <div className={section}>
-        <p className={`${sectionTitle} text-emerald-400`}>🟢 What You&apos;ll Learn</p>
+        <p className={sectionTitle}><FiCheckSquare className="h-3.5 w-3.5 text-emerald-700" /> What You&apos;ll Learn</p>
         <StringListBuilder
           label="Learning Outcomes"
           items={form.whatYoullLearn}
@@ -213,7 +213,7 @@ export default function ArticleForm({ initial = {}, isNew, endpoint, headers, on
 
       {/* ── Topics Covered ── */}
       <div className={section}>
-        <p className={`${sectionTitle} text-violet-400`}>🟣 Topics Covered</p>
+        <p className={sectionTitle}><FiTag className="h-3.5 w-3.5 text-violet-700" /> Topics Covered</p>
         <StringListBuilder
           label="Topics Covered"
           items={form.topicsCovered}
@@ -229,31 +229,31 @@ export default function ArticleForm({ initial = {}, isNew, endpoint, headers, on
       <div className={section}>
         <div className="flex items-center justify-between">
           <div>
-            <p className={sectionTitle}>📘 Content Sections</p>
-            <p className="text-xs text-gray-400 mt-1">Each section renders as a card with a blue left border.</p>
+            <p className={sectionTitle}><FiFileText className="h-3.5 w-3.5 text-primary-600" /> Content Sections</p>
+            <p className="text-xs text-ink-500 mt-1">Each section renders as a card with an accent left border.</p>
           </div>
           <button type="button" onClick={addSection}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600/20 text-blue-400 border border-blue-500/30 rounded-lg text-sm hover:bg-blue-600/30 transition-colors">
+            className="inline-flex h-7 items-center gap-1.5 rounded-md border border-ink-300 bg-white px-2.5 text-xs font-medium text-ink-800 transition-colors hover:bg-ink-100 hover:text-ink-900">
             <FiPlus className="w-4 h-4" /> Add Section
           </button>
         </div>
 
         <div className="space-y-4">
           {form.sections.map((sec, idx) => (
-            <div key={idx} className="p-4 bg-gray-800/50 border border-gray-700 rounded-xl space-y-3 relative border-l-4 border-l-blue-600">
+            <div key={idx} className="relative space-y-3 rounded-lg border border-ink-200 border-l-2 border-l-primary-500 bg-ink-50/60 p-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">Section {idx + 1}</span>
+                <span className="font-mono text-xs font-medium uppercase tracking-wide text-ink-500">Section {idx + 1}</span>
                 <div className="flex items-center gap-1">
                   <button type="button" onClick={() => moveSection(idx, -1)} disabled={idx === 0}
-                    className="p-1 text-gray-400 hover:text-white disabled:opacity-30 transition-colors">
+                    className="rounded-md p-1.5 text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-900 disabled:opacity-30">
                     <FiChevronUp className="w-4 h-4" />
                   </button>
                   <button type="button" onClick={() => moveSection(idx, 1)} disabled={idx === form.sections.length - 1}
-                    className="p-1 text-gray-400 hover:text-white disabled:opacity-30 transition-colors">
+                    className="rounded-md p-1.5 text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-900 disabled:opacity-30">
                     <FiChevronDown className="w-4 h-4" />
                   </button>
                   <button type="button" onClick={() => removeSection(idx)} disabled={form.sections.length === 1}
-                    className="p-1 text-red-400 hover:text-red-300 disabled:opacity-30 transition-colors">
+                    className="rounded-md p-1.5 text-ink-500 transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-30">
                     <FiTrash2 className="w-4 h-4" />
                   </button>
                 </div>
@@ -262,14 +262,14 @@ export default function ArticleForm({ initial = {}, isNew, endpoint, headers, on
                 value={sec.heading}
                 onChange={e => updateSection(idx, 'heading', e.target.value)}
                 placeholder="Section Heading (e.g. What is a GPIO Pin?)"
-                className="w-full px-3 py-2 bg-gray-900 border border-gray-600 rounded-lg text-white text-sm font-semibold focus:outline-none focus:border-blue-500 transition-colors"
+                className="w-full px-3 py-2 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm font-semibold focus:outline-none focus:border-primary-500 transition-colors focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400"
               />
               <textarea
                 value={sec.description}
                 onChange={e => updateSection(idx, 'description', e.target.value)}
                 placeholder="Explain the concept in clear, plain text..."
                 rows={4}
-                className="w-full px-3 py-2 bg-gray-900 border border-gray-600 rounded-lg text-gray-300 text-sm focus:outline-none focus:border-blue-500 transition-colors resize-y"
+                className="w-full px-3 py-2 bg-white border border-ink-300 rounded-lg text-ink-700 text-sm focus:outline-none focus:border-primary-500 transition-colors resize-y focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400"
               />
             </div>
           ))}
@@ -278,7 +278,7 @@ export default function ArticleForm({ initial = {}, isNew, endpoint, headers, on
 
       {/* ── Prerequisites ── */}
       <div className={section}>
-        <p className={`${sectionTitle} text-sky-400`}>🔵 Prerequisites</p>
+        <p className={sectionTitle}><FiFlag className="h-3.5 w-3.5 text-sky-700" /> Prerequisites</p>
         <StringListBuilder
           label="Prerequisites"
           items={form.prerequisites}
@@ -291,7 +291,7 @@ export default function ArticleForm({ initial = {}, isNew, endpoint, headers, on
 
       {/* ── Practice Exercises ── */}
       <div className={section}>
-        <p className={`${sectionTitle} text-amber-400`}>🟡 Practice Exercises</p>
+        <p className={sectionTitle}><FiTarget className="h-3.5 w-3.5 text-amber-700" /> Practice Exercises</p>
         <StringListBuilder
           label="Practice Exercises"
           items={form.practiceExercises}
@@ -304,13 +304,13 @@ export default function ArticleForm({ initial = {}, isNew, endpoint, headers, on
 
       {/* ── Additional Resources ── */}
       <div className={section}>
-        <div className="flex items-center justify-between border-b border-gray-700 pb-2">
+        <div className="flex items-center justify-between border-b border-ink-200 pb-2">
           <div>
-            <p className={`${sectionTitle} text-purple-400`}>🟣 Additional Resources</p>
-            <p className="text-xs text-gray-400 mt-0.5">Shown as clickable links in a purple card.</p>
+            <p className={sectionTitle}><FiLink className="h-3.5 w-3.5 text-violet-700" /> Additional Resources</p>
+            <p className="text-xs text-ink-500 mt-0.5">Shown as clickable links in a resources card.</p>
           </div>
           <button type="button" onClick={addResource}
-            className="flex items-center gap-1.5 px-2 py-1 bg-purple-600/20 text-purple-400 rounded-md text-xs hover:bg-purple-600/30 transition-colors">
+            className="inline-flex h-7 items-center gap-1.5 rounded-md border border-ink-300 bg-white px-2.5 text-xs font-medium text-ink-800 transition-colors hover:bg-ink-100 hover:text-ink-900">
             <FiPlus className="w-3 h-3" /> Add Resource
           </button>
         </div>
@@ -321,16 +321,16 @@ export default function ArticleForm({ initial = {}, isNew, endpoint, headers, on
                 value={res.label}
                 onChange={e => updateResource(idx, 'label', e.target.value)}
                 placeholder="Label (e.g. STM32 Reference Manual)"
-                className="flex-1 px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:border-purple-500 transition-colors"
+                className="flex-1 px-3 py-2 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 transition-colors focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400"
               />
               <input
                 value={res.url}
                 onChange={e => updateResource(idx, 'url', e.target.value)}
                 placeholder="URL (https://...)"
-                className="flex-1 px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:border-purple-500 transition-colors"
+                className="flex-1 px-3 py-2 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 transition-colors focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400"
               />
               <button type="button" onClick={() => removeResource(idx)} disabled={form.additionalResources.length === 1}
-                className="p-2 text-red-400 hover:text-red-300 hover:bg-red-900/30 rounded disabled:opacity-30 transition-colors">
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-ink-500 transition-colors hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-30">
                 <FiTrash2 className="w-4 h-4" />
               </button>
             </div>
@@ -342,22 +342,22 @@ export default function ArticleForm({ initial = {}, isNew, endpoint, headers, on
       <div className={section}>
         <div className="flex items-center justify-between">
           <div>
-            <p className={sectionTitle}><FiCode className="inline w-4 h-4 mr-1" /> Code Playgrounds</p>
-            <p className="text-xs text-gray-400 mt-1">Appear in the "Interactive Code Lab" below the content.</p>
+            <p className={sectionTitle}><FiCode className="h-3.5 w-3.5 text-ink-700" /> Code Playgrounds</p>
+            <p className="text-xs text-ink-500 mt-1">Appear in the &ldquo;Interactive Code Lab&rdquo; below the content.</p>
           </div>
           <button type="button" onClick={addCodeSection}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-gray-700 text-gray-200 rounded-lg text-sm font-medium hover:bg-gray-600 transition-colors">
+            className="inline-flex h-7 items-center gap-1.5 rounded-md border border-ink-300 bg-white px-2.5 text-xs font-medium text-ink-800 transition-colors hover:bg-ink-100 hover:text-ink-900">
             <FiPlus className="w-4 h-4" /> Add Snippet
           </button>
         </div>
 
         <div className="space-y-6">
           {form.codeSections.map((section, idx) => (
-            <div key={idx} className="p-4 bg-gray-800/50 border border-gray-700 rounded-xl space-y-3 relative">
+            <div key={idx} className="relative space-y-3 rounded-lg border border-ink-200 bg-ink-50/60 p-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Snippet {idx + 1}</span>
+                <span className="font-mono text-xs font-medium uppercase tracking-wide text-ink-500">Snippet {idx + 1}</span>
                 <button type="button" onClick={() => removeCodeSection(idx)}
-                  className="p-1.5 text-red-400 hover:text-white hover:bg-red-500 rounded transition-colors">
+                  className="rounded-md p-1.5 text-ink-500 transition-colors hover:bg-red-50 hover:text-red-600">
                   <FiTrash2 className="w-4 h-4" />
                 </button>
               </div>
@@ -365,9 +365,9 @@ export default function ArticleForm({ initial = {}, isNew, endpoint, headers, on
                 value={section.title}
                 onChange={e => updateCodeSection(idx, 'title', e.target.value)}
                 placeholder="e.g. Example 1: Blink LED"
-                className="w-full px-3 py-2 bg-gray-900 border border-gray-600 rounded-lg text-white text-sm focus:outline-none focus:border-primary-500"
+                className="w-full px-3 py-2 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400"
               />
-              <div className="h-[300px] border border-gray-700 rounded-lg overflow-hidden">
+              <div className="h-[300px] border border-ink-200 rounded-lg overflow-hidden">
                 <Editor
                   height="100%"
                   language={section.language}
@@ -383,25 +383,25 @@ export default function ArticleForm({ initial = {}, isNew, endpoint, headers, on
       </div>
 
       {/* ── Featured ── */}
-      <div className="border-t border-gray-700 pt-4">
+      <div className="border-t border-ink-200 pt-4">
         <label className="flex items-center gap-3 cursor-pointer">
           <input type="checkbox" checked={form.featured} onChange={e => set('featured', e.target.checked)}
-            className="w-4 h-4 rounded border-gray-600 accent-primary-600" />
-          <span className="text-sm text-gray-300">Mark as Featured</span>
+            className="w-4 h-4 rounded border-ink-300 accent-primary-600" />
+          <span className="text-sm text-ink-700">Mark as Featured</span>
         </label>
       </div>
 
       {error && (
-        <p className="text-red-400 text-sm bg-red-900/20 px-4 py-3 rounded-xl border border-red-800">{error}</p>
+        <p className="flex items-center gap-2 rounded-lg bg-red-50 px-3.5 py-3 text-sm text-red-700 ring-1 ring-inset ring-red-200"><FiAlertCircle className="h-4 w-4 shrink-0" />{error}</p>
       )}
 
       <div className="flex gap-3 pt-4">
         <button type="button" onClick={onCancel}
-          className="flex-1 px-6 py-2.5 bg-gray-800 border border-gray-700 text-gray-300 rounded-xl text-sm hover:bg-gray-700 transition-colors">
+          className="inline-flex h-10 flex-1 items-center justify-center rounded-lg border border-ink-300 bg-white px-4 text-sm font-medium text-ink-800 transition-colors hover:bg-ink-100 hover:text-ink-900">
           Cancel
         </button>
         <button type="submit" disabled={loading}
-          className="flex-1 px-6 py-2.5 bg-primary-600 text-white rounded-xl text-sm font-semibold hover:bg-primary-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-60">
+          className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-700 disabled:opacity-60">
           {loading && <FiLoader className="w-4 h-4 animate-spin" />}
           {isNew ? 'Create Article' : 'Save Changes'}
         </button>

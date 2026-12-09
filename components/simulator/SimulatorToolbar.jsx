@@ -1,5 +1,7 @@
 'use client'
 
+import { LogoMark } from '../Logo'
+
 export default function SimulatorToolbar({ simState, simTime, onPlay, onPause, onStop, onBuild }) {
   const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
 
@@ -15,17 +17,12 @@ export default function SimulatorToolbar({ simState, simTime, onPlay, onPause, o
     <header className="sim-toolbar">
       {/* Brand */}
       <div className="sim-brand">
-        <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
-          <rect width="32" height="32" rx="5" fill="#1565c0" />
-          <rect x="9" y="9" width="14" height="14" rx="2" fill="none" stroke="#82b1ff" strokeWidth="1.5" />
-          <rect x="13" y="13" width="6" height="6" rx="1" fill="#82b1ff" />
-          {[['8', '16', '4', '16'], ['24', '16', '28', '16'], ['16', '8', '16', '4'], ['16', '24', '16', '28']].map(([x1, y1, x2, y2], i) => (
-            <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#82b1ff" strokeWidth="1.5" />
-          ))}
-        </svg>
+        <a href="/" title="Back to Harvegen" style={{ display: 'flex' }}>
+          <LogoMark className="h-6 w-6" inverted />
+        </a>
         <div className="sim-brand-text">
           <span className="sim-brand-name">STM32 Simulator</span>
-          <span className="sim-brand-chip">STM32F103C8 </span>
+          <span className="sim-brand-chip">STM32F103C8 · Blue Pill</span>
         </div>
       </div>
 

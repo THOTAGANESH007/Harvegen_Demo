@@ -2,11 +2,56 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { FiUser, FiMail, FiCalendar, FiAward, FiBook, FiZap, FiCpu, FiCheckCircle, FiClock, FiDownload, FiEdit2, FiTrendingUp, FiTarget, FiStar, FiArrowRight, FiCamera } from 'react-icons/fi'
+import {
+  FiUser,
+  FiCalendar,
+  FiAward,
+  FiBook,
+  FiZap,
+  FiCpu,
+  FiCheckCircle,
+  FiCheck,
+  FiClock,
+  FiDownload,
+  FiTrendingUp,
+  FiTarget,
+  FiStar,
+  FiArrowRight,
+  FiCamera,
+  FiLock,
+} from 'react-icons/fi'
 import { useUser } from '../context/UserContext'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from './ui/card'
 import { Button } from './ui/button'
 import { Badge } from './ui/badge'
+import { Container, Breadcrumbs, Stat } from './ui/page'
+
+function Panel({ icon: Icon, title, description, action, children, className = '' }) {
+  return (
+    <section className={`surface overflow-hidden ${className}`}>
+      <div className="flex items-start justify-between gap-4 border-b border-ink-100 px-5 py-4">
+        <div className="flex items-start gap-3">
+          {Icon && (
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-ink-200 bg-white text-ink-700">
+              <Icon className="h-4 w-4" aria-hidden />
+            </div>
+          )}
+          <div>
+            <h2 className="text-base font-semibold text-ink-900">{title}</h2>
+            {description && <p className="mt-0.5 text-sm text-ink-500">{description}</p>}
+          </div>
+        </div>
+        {action}
+      </div>
+      {children}
+    </section>
+  )
+}
+
+const activityMeta = {
+  tutorial: { icon: FiBook, label: 'Tutorial', variant: 'info' },
+  project: { icon: FiZap, label: 'Project', variant: 'brand' },
+  resource: { icon: FiDownload, label: 'Resource', variant: 'default' },
+}
 
 function Profile() {
   const { user, updateUser } = useUser()
@@ -74,245 +119,227 @@ function Profile() {
     { title: 'Resource Collector', desc: 'Download 10 resources', earned: false, icon: FiDownload, color: 'from-gray-400 to-gray-600' }
   ])
 
+  const earnedCount = achievements.filter((a) => a.earned).length
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50 pb-20 md:pb-10 pt-16">
-      {/* Profile Header */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-primary-600 via-primary-700 to-primary-800 text-white">
-        {/* Decorative elements */}
-        <div className="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
-        
-        <div className="relative max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16">
-          <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
-            {/* Avatar with edit button */}
-            <div className="relative">
-              <div className="w-28 h-28 md:w-32 md:h-32 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center shadow-2xl border-4 border-white/20 overflow-hidden">
-                {userStats.avatar ? (
-                  <img src={userStats.avatar} alt="Profile" className="w-full h-full rounded-full object-cover" />
-                ) : (
-                  <FiUser className="w-14 h-14 md:w-16 md:h-16 text-white" />
-                )}
-                {isUploading && (
-                  <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                    <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                  </div>
-                )}
+    <div className="min-h-screen bg-ink-50/60 pb-24 pt-24 md:pb-16 md:pt-28">
+      <Container>
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Profile' }]} className="mb-6" />
+
+        {/* Profile header card */}
+        <div className="surface overflow-hidden">
+          <div aria-hidden className="h-20 border-b border-ink-100 bg-ink-50 bg-grid mask-fade-b sm:h-24" />
+          <div className="flex flex-col gap-5 px-5 pb-6 sm:flex-row sm:items-end sm:justify-between sm:px-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
+              {/* Avatar with edit button */}
+              <div className="relative -mt-10 w-fit sm:-mt-12">
+                <div className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-ink-100 shadow-card sm:h-24 sm:w-24">
+                  {userStats.avatar ? (
+                    <img src={userStats.avatar} alt="Profile" className="h-full w-full rounded-full object-cover" />
+                  ) : (
+                    <FiUser className="h-9 w-9 text-ink-400 sm:h-10 sm:w-10" />
+                  )}
+                  {isUploading && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-ink-950/50">
+                      <div className="h-6 w-6 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
+                    </div>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  aria-label="Change profile photo"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-700 shadow-xs transition-colors hover:bg-ink-50 hover:text-ink-900"
+                >
+                  <FiCamera className="h-4 w-4" />
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePhotoUpload}
+                  className="hidden"
+                />
               </div>
-              <button 
-                onClick={() => fileInputRef.current?.click()}
-                className="absolute bottom-0 right-0 w-10 h-10 bg-white rounded-full flex items-center justify-center text-primary-600 shadow-lg hover:scale-110 transition-transform"
-              >
-                <FiCamera className="w-4 h-4" />
-              </button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handlePhotoUpload}
-                className="hidden"
-              />
+
+              {/* User info */}
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h1 className="truncate text-2xl font-semibold tracking-tight text-ink-900">{userStats.name}</h1>
+                  <Badge variant="brand">
+                    <FiStar className="h-3 w-3" aria-hidden />
+                    {userStats.level}
+                  </Badge>
+                  {user?.role && <Badge variant="secondary">{user.role}</Badge>}
+                </div>
+                <p className="mt-1 truncate text-sm text-ink-600">{userStats.email}</p>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-500">
+                  <span className="inline-flex items-center gap-1.5">
+                    <FiCalendar className="h-3.5 w-3.5" aria-hidden />
+                    Joined {userStats.joinDate}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <FiAward className="h-3.5 w-3.5" aria-hidden />
+                    {userStats.badges} badges
+                  </span>
+                </div>
+              </div>
             </div>
-            
-            {/* User Info */}
-            <div className="text-center md:text-left flex-1">
-              <div className="flex flex-col md:flex-row items-center gap-3 md:gap-4 mb-3">
-                <h1 className="text-3xl md:text-4xl font-bold">{userStats.name}</h1>
-                <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30">
-                  <FiStar className="w-3 h-3 mr-1" />
-                  {userStats.level}
-                </Badge>
-              </div>
-              <p className="text-white/80 text-base md:text-lg mb-4">{userStats.email}</p>
-              <div className="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-white/70">
-                <span className="flex items-center gap-2">
-                  <FiCalendar className="w-4 h-4" />
-                  {userStats.joinDate}
-                </span>
-                <span className="flex items-center gap-2">
-                  <FiAward className="w-4 h-4" />
-                  {userStats.badges} badges
-                </span>
-              </div>
+
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isUploading}
+                icon={<FiCamera className="h-3.5 w-3.5" aria-hidden />}
+              >
+                {isUploading ? 'Uploading…' : 'Change photo'}
+              </Button>
+              <Button href="/tutorials" size="sm" icon={<FiBook className="h-3.5 w-3.5" aria-hidden />}>
+                Continue learning
+              </Button>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Stats Overview */}
-      <div className="max-w-7xl mx-auto px-4 md:px-6 -mt-6 md:-mt-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
-          {[
-            { label: 'Projects', value: userStats.completedProjects, icon: FiZap, gradient: 'from-emerald-400 to-emerald-600' },
-            { label: 'Tutorials', value: userStats.tutorialsCompleted, icon: FiBook, gradient: 'from-blue-400 to-blue-600' },
-            { label: 'Hours', value: userStats.totalLearningTime, icon: FiClock, gradient: 'from-purple-400 to-purple-600' },
-            { label: 'Streak', value: `${userStats.currentStreak} days`, icon: FiCheckCircle, gradient: 'from-orange-400 to-orange-600' }
-          ].map((stat, index) => (
-            <Card key={index} className="bg-white/90 backdrop-blur-sm border-none shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="p-4 md:p-6">
-                <div className="flex items-center justify-between">
-                  <div className="min-w-0">
-                    <p className="text-xs md:text-sm text-gray-600 mb-1 truncate">{stat.label}</p>
-                    <p className="text-xl md:text-2xl font-bold text-gray-900 truncate">{stat.value}</p>
-                  </div>
-                  <div className={`w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center bg-gradient-to-br ${stat.gradient} shadow-lg`}>
-                    <stat.icon className="w-5 h-5 md:w-6 md:h-6 text-white" />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+        {/* Stats overview */}
+        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          <Stat value={userStats.completedProjects} label="Projects completed" className="shadow-card" />
+          <Stat value={userStats.tutorialsCompleted} label="Tutorials completed" className="shadow-card" />
+          <Stat value={userStats.totalLearningTime} label="Learning time" className="shadow-card" />
+          <Stat value={`${userStats.currentStreak} days`} label="Current streak" className="shadow-card" />
         </div>
-      </div>
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-12">
-        <div className="grid lg:grid-cols-3 gap-6 md:gap-8">
-          {/* Left Column - Progress & Activity */}
-          <div className="lg:col-span-2 space-y-6 md:space-y-8">
-            {/* Learning Progress */}
-            <Card className="bg-white/90 backdrop-blur-sm border-none shadow-xl">
-              <CardHeader className="pb-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle className="text-xl md:text-2xl font-bold text-gray-900 flex items-center gap-2">
-                      <FiTrendingUp className="text-primary-600" />
-                      Learning Progress
-                    </CardTitle>
-                    <CardDescription>Track your progress across different embedded systems topics</CardDescription>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-5">
-                {progressData.map((item, index) => (
-                  <div key={index} className="space-y-2">
-                    <div className="flex justify-between items-center">
-                      <div className="flex items-center gap-2">
-                        <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${item.color} flex items-center justify-center`}>
-                          <item.icon className="w-4 h-4 text-white" />
-                        </div>
-                        <span className="font-semibold text-gray-900">{item.category}</span>
+        {/* Main content */}
+        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+          <div className="space-y-6 lg:col-span-2">
+            {/* Learning progress */}
+            <Panel icon={FiTrendingUp} title="Learning progress" description="Track your progress across different embedded systems topics">
+              <ul className="divide-y divide-ink-100">
+                {progressData.map((item) => (
+                  <li key={item.category} className="px-5 py-4">
+                    <div className="mb-2 flex items-center justify-between">
+                      <div className="flex items-center gap-2.5">
+                        <item.icon className="h-4 w-4 text-ink-500" aria-hidden />
+                        <span className="text-sm font-medium text-ink-900">{item.category}</span>
                       </div>
-                      <span className="text-sm font-medium text-gray-600">{item.progress}%</span>
+                      <span className="font-mono text-xs text-ink-500 tabular-nums">
+                        {item.progress}/{item.total}
+                      </span>
                     </div>
-                    <div className="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
-                      <div 
-                        className={`h-full rounded-full bg-gradient-to-r ${item.color} transition-all duration-1000`}
-                        style={{ width: `${item.progress}%` }}
+                    <div
+                      className="h-1.5 w-full overflow-hidden rounded-full bg-ink-100"
+                      role="progressbar"
+                      aria-label={`${item.category} progress`}
+                      aria-valuenow={item.progress}
+                      aria-valuemin={0}
+                      aria-valuemax={item.total}
+                    >
+                      <div
+                        className="h-full rounded-full bg-primary-600 transition-all duration-1000"
+                        style={{ width: `${(item.progress / item.total) * 100}%` }}
                       ></div>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </CardContent>
-            </Card>
+              </ul>
+            </Panel>
 
-            {/* Recent Activity */}
-            <Card className="bg-white/90 backdrop-blur-sm border-none shadow-xl">
-              <CardHeader className="pb-4">
-                <CardTitle className="text-xl md:text-2xl font-bold text-gray-900 flex items-center gap-2">
-                  <FiClock className="text-primary-600" />
-                  Recent Activity
-                </CardTitle>
-                <CardDescription>Your latest learning milestones</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {recentActivity.map((activity, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 md:p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                        activity.type === 'tutorial' ? 'bg-blue-100 text-blue-600' :
-                        activity.type === 'project' ? 'bg-emerald-100 text-emerald-600' :
-                        'bg-purple-100 text-purple-600'
-                      }`}>
-                        {activity.type === 'tutorial' ? <FiBook className="w-5 h-5" /> :
-                         activity.type === 'project' ? <FiZap className="w-5 h-5" /> :
-                         <FiDownload className="w-5 h-5" />}
+            {/* Recent activity */}
+            <Panel icon={FiClock} title="Recent activity" description="Your latest learning milestones">
+              <ul className="divide-y divide-ink-100">
+                {recentActivity.map((activity, index) => {
+                  const meta = activityMeta[activity.type] || activityMeta.resource
+                  return (
+                    <li key={index} className="flex items-center justify-between gap-3 px-5 py-3.5">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ink-200 bg-white text-ink-600">
+                          <meta.icon className="h-4 w-4" aria-hidden />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="truncate text-sm text-ink-900">
+                            <span className="text-ink-500">{activity.action}</span> <span className="font-medium">{activity.item}</span>
+                          </p>
+                          <p className="text-xs text-ink-500">{activity.time}</p>
+                        </div>
                       </div>
-                      <div className="min-w-0">
-                        <p className="font-medium text-gray-900 text-sm md:text-base truncate">{activity.action} {activity.item}</p>
-                        <p className="text-xs md:text-sm text-gray-500">{activity.time}</p>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <Badge variant={meta.variant} className="hidden sm:inline-flex">
+                          {meta.label}
+                        </Badge>
+                        {activity.type === 'tutorial' && <FiCheckCircle className="h-4 w-4 text-emerald-600" aria-label="Completed" />}
                       </div>
-                    </div>
-                    {activity.type === 'tutorial' && (
-                      <FiCheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                    )}
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
+                    </li>
+                  )
+                })}
+              </ul>
+            </Panel>
           </div>
 
-          {/* Right Column - Sidebar */}
-          <div className="space-y-6 md:space-y-8">
+          {/* Sidebar */}
+          <div className="space-y-6">
             {/* Achievements */}
-            <Card className="bg-white/90 backdrop-blur-sm border-none shadow-xl">
-              <CardHeader className="pb-4">
-                <CardTitle className="text-xl md:text-2xl font-bold text-gray-900 flex items-center gap-2">
-                  <FiAward className="text-primary-600" />
-                  Achievements
-                </CardTitle>
-                <CardDescription>Unlock milestones as you learn</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {achievements.map((achievement, index) => (
-                  <div key={index} className={`flex items-center gap-3 p-3 rounded-xl border-2 transition-all hover:scale-[1.02] cursor-pointer ${
-                    achievement.earned 
-                      ? 'border-green-200 bg-green-50' 
-                      : 'border-gray-100 bg-gray-50/50 hover:border-gray-200'
-                  }`}>
-                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                      achievement.earned 
-                        ? `bg-gradient-to-br ${achievement.color} text-white` 
-                        : 'bg-gray-200 text-gray-400'
-                    }`}>
-                      <achievement.icon className="w-5 h-5" />
+            <Panel
+              icon={FiAward}
+              title="Achievements"
+              description="Unlock milestones as you learn"
+              action={
+                <span className="shrink-0 font-mono text-xs text-ink-500 tabular-nums">
+                  {earnedCount}/{achievements.length}
+                </span>
+              }
+            >
+              <ul className="divide-y divide-ink-100">
+                {achievements.map((achievement) => (
+                  <li key={achievement.title} className={`flex items-center gap-3 px-5 py-3 ${achievement.earned ? '' : 'opacity-70'}`}>
+                    <div
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
+                        achievement.earned ? 'border-primary-200 bg-primary-50 text-primary-700' : 'border-ink-200 bg-ink-50 text-ink-400'
+                      }`}
+                    >
+                      <achievement.icon className="h-4 w-4" aria-hidden />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h4 className="font-semibold text-gray-900 text-sm">{achievement.title}</h4>
-                      <p className="text-xs text-gray-500 truncate">{achievement.desc}</p>
+                      <h3 className="text-sm font-medium text-ink-900">{achievement.title}</h3>
+                      <p className="truncate text-xs text-ink-500">{achievement.desc}</p>
                     </div>
-                    {achievement.earned && (
-                      <Badge className="bg-green-500 text-white text-xs flex-shrink-0">
-                        ✓
+                    {achievement.earned ? (
+                      <Badge variant="success" className="shrink-0">
+                        <FiCheck className="h-3 w-3" aria-hidden />
+                        Earned
                       </Badge>
+                    ) : (
+                      <FiLock className="h-4 w-4 shrink-0 text-ink-300" aria-label="Locked" />
                     )}
-                  </div>
+                  </li>
                 ))}
-              </CardContent>
-            </Card>
+              </ul>
+            </Panel>
 
-            {/* Quick Actions */}
-            <Card className="bg-white/90 backdrop-blur-sm border-none shadow-xl">
-              <CardHeader className="pb-4">
-                <CardTitle className="text-xl md:text-2xl font-bold text-gray-900 flex items-center gap-2">
-                  <FiTarget className="text-primary-600" />
-                  Quick Actions
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <Link href="/tutorials">
-                  <Button variant="default" className="w-full bg-primary-600 hover:bg-primary-700 text-white shadow-lg hover:shadow-xl h-12">
-                    <FiBook className="w-5 h-5 mr-2" />
-                    Continue Learning
-                  </Button>
-                </Link>
-                <Link href="/projects">
-                  <Button variant="outline" className="w-full border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white h-12">
-                    <FiZap className="w-5 h-5 mr-2" />
-                    View Projects
-                  </Button>
-                </Link>
-                <Link href="/resources">
-                  <Button variant="ghost" className="w-full text-gray-600 hover:text-gray-900 hover:bg-gray-100 h-12">
-                    <FiDownload className="w-5 h-5 mr-2" />
-                    Download Resources
-                    <FiArrowRight className="w-4 h-4 ml-auto" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
+            {/* Quick actions */}
+            <Panel icon={FiTarget} title="Quick actions">
+              <div className="space-y-1 p-2">
+                {[
+                  { href: '/tutorials', label: 'Continue learning', icon: FiBook },
+                  { href: '/projects', label: 'View projects', icon: FiZap },
+                  { href: '/resources', label: 'Download resources', icon: FiDownload },
+                ].map((a) => (
+                  <Link
+                    key={a.href}
+                    href={a.href}
+                    className="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-700 transition-colors hover:bg-ink-50 hover:text-ink-900"
+                  >
+                    <a.icon className="h-4 w-4 text-ink-500 group-hover:text-ink-700" aria-hidden />
+                    {a.label}
+                    <FiArrowRight className="ml-auto h-4 w-4 text-ink-300 group-hover:text-ink-500" aria-hidden />
+                  </Link>
+                ))}
+              </div>
+            </Panel>
           </div>
         </div>
-      </div>
+      </Container>
     </div>
   )
 }

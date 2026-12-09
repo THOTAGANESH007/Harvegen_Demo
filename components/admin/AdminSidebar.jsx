@@ -3,21 +3,37 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useUser } from '@/context/UserContext'
+import { LogoMark } from '@/components/Logo'
 import {
   FiHome, FiLayers, FiBookOpen, FiPackage, FiImage,
-  FiMail, FiLogOut, FiCpu, FiSettings, FiBarChart2
+  FiLogOut, FiBarChart2, FiUsers, FiFileText, FiGrid, FiInbox
 } from 'react-icons/fi'
 
-const navItems = [
-  { href: '/admin', label: 'Dashboard', icon: FiBarChart2 },
-  { href: '/admin/projects', label: 'Projects', icon: FiLayers },
-  { href: '/admin/courses', label: 'Courses', icon: FiBookOpen },
-  { href: '/admin/tutorials', label: 'Tutorials (Modules)', icon: FiLayers },
-  { href: '/admin/articles', label: 'Articles', icon: FiBookOpen },
-  { href: '/admin/resources', label: 'Resources', icon: FiPackage },
-  { href: '/admin/hero-slider', label: 'Hero Slider', icon: FiImage },
-  { href: '/admin/users', label: 'Users', icon: FiMail },
-  { href: '/admin/leads', label: 'Leads / CRM', icon: FiMail },
+const navSections = [
+  {
+    label: 'Overview',
+    items: [
+      { href: '/admin', label: 'Dashboard', icon: FiBarChart2 },
+    ],
+  },
+  {
+    label: 'Content',
+    items: [
+      { href: '/admin/projects', label: 'Projects', icon: FiLayers },
+      { href: '/admin/courses', label: 'Courses', icon: FiBookOpen },
+      { href: '/admin/tutorials', label: 'Tutorials (Modules)', icon: FiGrid },
+      { href: '/admin/articles', label: 'Articles', icon: FiFileText },
+      { href: '/admin/resources', label: 'Resources', icon: FiPackage },
+      { href: '/admin/hero-slider', label: 'Hero Slider', icon: FiImage },
+    ],
+  },
+  {
+    label: 'People',
+    items: [
+      { href: '/admin/users', label: 'Users', icon: FiUsers },
+      { href: '/admin/leads', label: 'Leads / CRM', icon: FiInbox },
+    ],
+  },
 ]
 
 export default function AdminSidebar() {
@@ -25,62 +41,67 @@ export default function AdminSidebar() {
   const { user, logout } = useUser()
 
   return (
-    <aside className="w-64 bg-gray-900 border-r border-gray-800 flex flex-col min-h-screen sticky top-0">
-      {/* Logo */}
-      <div className="px-6 py-6 border-b border-gray-800">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-primary-600 rounded-lg flex items-center justify-center">
-            <FiCpu className="w-5 h-5 text-white" />
-          </div>
-          <div>
-            <div className="text-white font-bold text-base">Harvegen</div>
-            <div className="text-primary-400 text-xs font-medium">Admin CMS</div>
-          </div>
+    <aside className="sticky top-0 flex h-full w-64 shrink-0 flex-col overflow-y-auto border-r border-ink-200 bg-white">
+      {/* Brand */}
+      <div className="flex items-center gap-2.5 border-b border-ink-200 px-5 py-4">
+        <LogoMark className="h-7 w-7" />
+        <div className="leading-tight">
+          <div className="text-sm font-semibold tracking-tight text-ink-900">Harvegen</div>
+          <div className="text-[11px] font-medium text-ink-500">Admin CMS</div>
         </div>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-4 py-6 space-y-1">
-        {navItems.map(({ href, label, icon: Icon }) => {
-          const isActive = pathname === href || (href !== '/admin' && pathname.startsWith(href))
-          return (
-            <Link
-              key={href}
-              href={href}
-              className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-                isActive
-                  ? 'bg-primary-600/20 text-primary-400 border border-primary-600/30'
-                  : 'text-gray-400 hover:bg-gray-800 hover:text-white'
-              }`}
-            >
-              <Icon className="w-4 h-4 flex-shrink-0" />
-              {label}
-            </Link>
-          )
-        })}
+      <nav className="flex-1 space-y-6 px-3 py-5">
+        {navSections.map(section => (
+          <div key={section.label}>
+            <p className="mb-1.5 px-3 text-[11px] font-medium uppercase tracking-wide text-ink-500">{section.label}</p>
+            <div className="space-y-0.5">
+              {section.items.map(({ href, label, icon: Icon }) => {
+                const isActive = pathname === href || (href !== '/admin' && pathname.startsWith(href))
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`flex h-9 items-center gap-2.5 rounded-lg px-3 text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-ink-100 text-ink-900'
+                        : 'text-ink-500 hover:bg-ink-50 hover:text-ink-900'
+                    }`}
+                  >
+                    <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-primary-600' : ''}`} />
+                    {label}
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
 
       {/* User & Logout */}
-      <div className="px-4 py-4 border-t border-gray-800">
-        <div className="flex items-center gap-3 px-4 py-3 mb-2">
-          <div className="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center text-white text-sm font-bold">
+      <div className="border-t border-ink-200 p-3">
+        <div className="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink-300 bg-ink-100 text-xs font-semibold text-ink-900">
             {user?.name?.[0]?.toUpperCase() || 'A'}
           </div>
-          <div className="flex-1 min-w-0">
-            <div className="text-white text-sm font-medium truncate">{user?.name}</div>
-            <div className="text-gray-500 text-xs truncate">{user?.email}</div>
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-sm font-medium text-ink-900">{user?.name}</div>
+            <div className="truncate text-xs text-ink-500">{user?.email}</div>
           </div>
         </div>
-        <Link href="/" className="flex items-center gap-3 px-4 py-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-xl text-sm transition-all">
-          <FiHome className="w-4 h-4" />
-          Back to Site
+        <Link href="/" className="flex h-9 items-center gap-2.5 rounded-lg px-3 text-sm text-ink-500 transition-colors hover:bg-ink-50 hover:text-ink-900">
+          <FiHome className="h-4 w-4" />
+          Back to site
         </Link>
         <button
+          type="button"
           onClick={logout}
-          className="w-full flex items-center gap-3 px-4 py-2 text-red-400 hover:text-red-300 hover:bg-red-900/20 rounded-xl text-sm transition-all mt-1"
+          className="flex h-9 w-full items-center gap-2.5 rounded-lg px-3 text-sm text-ink-500 transition-colors hover:bg-red-50 hover:text-red-600"
         >
-          <FiLogOut className="w-4 h-4" />
-          Sign Out
+          <FiLogOut className="h-4 w-4" />
+          Sign out
         </button>
       </div>
     </aside>

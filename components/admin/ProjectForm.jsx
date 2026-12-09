@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useUser } from '@/context/UserContext'
 import CloudinaryUploader from './CloudinaryUploader'
-import { FiLoader } from 'react-icons/fi'
+import { FiLoader, FiAlertCircle } from 'react-icons/fi'
 
 const DIFFICULTIES = ['beginner', 'intermediate', 'advanced']
 
@@ -52,44 +52,44 @@ export default function ProjectForm({ initial = {}, isNew, endpoint, headers, on
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <label className="block text-sm font-medium text-gray-300 mb-1.5">Title *</label>
+        <label className="mb-1.5 block text-xs font-medium text-ink-700">Title *</label>
         <input value={form.title} onChange={e => set('title', e.target.value)} required
-          className="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-primary-500 transition-colors" />
+          className="w-full px-3.5 py-2.5 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 transition-colors focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400" />
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-300 mb-1.5">Short Description *</label>
+        <label className="mb-1.5 block text-xs font-medium text-ink-700">Short Description *</label>
         <textarea value={form.description} onChange={e => set('description', e.target.value)} required rows={2}
-          className="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-primary-500 transition-colors resize-none" />
+          className="w-full px-3.5 py-2.5 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 transition-colors resize-none focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400" />
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-300 mb-1.5">Full Content (Markdown)</label>
+        <label className="mb-1.5 block text-xs font-medium text-ink-700">Full Content (Markdown)</label>
         <textarea value={form.fullContent} onChange={e => set('fullContent', e.target.value)} rows={8}
           placeholder="# Project Overview&#10;&#10;Write full Markdown content here..."
-          className="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-sm font-mono focus:outline-none focus:border-primary-500 transition-colors resize-y" />
+          className="w-full px-3.5 py-2.5 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm font-mono focus:outline-none focus:border-primary-500 transition-colors resize-y focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400" />
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1.5">Difficulty *</label>
+          <label className="mb-1.5 block text-xs font-medium text-ink-700">Difficulty *</label>
           <select value={form.difficulty} onChange={e => set('difficulty', e.target.value)}
-            className="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-primary-500 transition-colors">
+            className="w-full px-3.5 py-2.5 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 transition-colors focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400">
             {DIFFICULTIES.map(d => <option key={d} value={d}>{d[0].toUpperCase() + d.slice(1)}</option>)}
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1.5">MCU</label>
+          <label className="mb-1.5 block text-xs font-medium text-ink-700">MCU</label>
           <input value={form.mcu} onChange={e => set('mcu', e.target.value)} placeholder="e.g. STM32F407"
-            className="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-primary-500 transition-colors" />
+            className="w-full px-3.5 py-2.5 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 transition-colors focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400" />
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-300 mb-1.5">Tags (comma-separated)</label>
+        <label className="mb-1.5 block text-xs font-medium text-ink-700">Tags (comma-separated)</label>
         <input value={form.tags} onChange={e => set('tags', e.target.value)} placeholder="iot, stm32, beginner"
-          className="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-primary-500 transition-colors" />
+          className="w-full px-3.5 py-2.5 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 transition-colors focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400" />
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-300 mb-1.5">GitHub Link</label>
+        <label className="mb-1.5 block text-xs font-medium text-ink-700">GitHub Link</label>
         <input value={form.gitHubLink} onChange={e => set('gitHubLink', e.target.value)} type="url" placeholder="https://github.com/..."
-          className="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white text-sm focus:outline-none focus:border-primary-500 transition-colors" />
+          className="w-full px-3.5 py-2.5 bg-white border border-ink-300 rounded-lg text-ink-900 text-sm focus:outline-none focus:border-primary-500 transition-colors focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400" />
       </div>
 
       <CloudinaryUploader
@@ -101,19 +101,19 @@ export default function ProjectForm({ initial = {}, isNew, endpoint, headers, on
 
       <label className="flex items-center gap-3 cursor-pointer">
         <input type="checkbox" checked={form.featured} onChange={e => set('featured', e.target.checked)}
-          className="w-4 h-4 rounded border-gray-600 accent-primary-600" />
-        <span className="text-sm text-gray-300">Mark as Featured</span>
+          className="w-4 h-4 rounded border-ink-300 accent-primary-600" />
+        <span className="text-sm text-ink-700">Mark as Featured</span>
       </label>
 
-      {error && <p className="text-red-400 text-sm bg-red-900/20 px-4 py-3 rounded-xl">{error}</p>}
+      {error && <p className="flex items-center gap-2 rounded-lg bg-red-50 px-3.5 py-3 text-sm text-red-700 ring-1 ring-inset ring-red-200"><FiAlertCircle className="h-4 w-4 shrink-0" />{error}</p>}
 
       <div className="flex gap-3 pt-2">
         <button type="button" onClick={onCancel}
-          className="flex-1 px-6 py-2.5 bg-gray-800 text-gray-300 rounded-xl text-sm hover:bg-gray-700 transition-colors">
+          className="flex-1 inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-ink-300 bg-white px-4 text-sm font-medium text-ink-800 transition-colors hover:bg-ink-100 hover:text-ink-900">
           Cancel
         </button>
         <button type="submit" disabled={loading}
-          className="flex-1 px-6 py-2.5 bg-primary-600 text-white rounded-xl text-sm font-semibold hover:bg-primary-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-60">
+          className="flex-1 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-700 disabled:opacity-60">
           {loading && <FiLoader className="w-4 h-4 animate-spin" />}
           {isNew ? 'Create Project' : 'Save Changes'}
         </button>

@@ -4,9 +4,11 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useUser } from '@/context/UserContext'
+import { LogoMark } from '@/components/Logo'
+import { Button } from '@/components/ui/button'
 import {
   FiMail, FiShield, FiCheckCircle, FiUser,
-  FiArrowLeft, FiLoader, FiZap, FiCpu,
+  FiArrowLeft, FiLoader, FiCpu, FiAlertCircle,
   FiBookOpen, FiLayers, FiLock, FiEye, FiEyeOff
 } from 'react-icons/fi'
 
@@ -116,297 +118,298 @@ export default function AuthPage() {
     }
   }
 
-  const inputCls = 'w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-600 text-sm focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500/50 transition-all'
-  const labelCls = 'block text-xs font-semibold text-gray-400 mb-1.5'
+  const inputCls = 'input'
+  const labelCls = 'label'
+  const iconCls = 'pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400'
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-gray-900 to-[#0c1a3a] flex">
+    <div className="flex min-h-screen bg-white pt-16">
 
-      {/* ── Left feature panel (desktop) ───────────────────────────────────── */}
-      <div className="hidden lg:flex lg:w-[460px] xl:w-[500px] flex-col justify-between p-12 relative overflow-hidden flex-shrink-0">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-primary-600/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-72 h-72 bg-emerald-600/15 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none" />
+      {/* ── Left: auth form ─────────────────────────────────────────────────── */}
+      <div className="flex flex-1 items-center justify-center overflow-y-auto px-4 py-12 sm:px-10">
+        <div className="w-full max-w-[420px]">
 
-        <Link href="/" className="flex items-center gap-3 relative z-10">
-          <div className="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center">
-            <FiZap className="w-5 h-5 text-white" />
-          </div>
-          <span className="text-white text-xl font-bold">Harvegen</span>
-        </Link>
-
-        <div className="relative z-10">
-          <h1 className="text-4xl xl:text-5xl font-bold text-white leading-tight mb-4">
-            Learn Embedded<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-emerald-400">
-              Systems Faster
-            </span>
-          </h1>
-          <p className="text-gray-400 text-lg leading-relaxed mb-10">
-            Join engineers mastering microcontrollers, IoT, and real-time systems — for free.
-          </p>
-          <div className="space-y-5">
-            {FEATURES.map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Icon className="w-5 h-5 text-primary-400" />
-                </div>
-                <div>
-                  <div className="text-white font-semibold text-sm">{title}</div>
-                  <div className="text-gray-400 text-sm">{desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <p className="text-gray-600 text-xs relative z-10">© 2025 Harvegen · All rights reserved</p>
-      </div>
-
-      {/* ── Right: auth form ────────────────────────────────────────────────── */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-10 overflow-y-auto">
-        <div className="w-full max-w-[440px] py-8">
-
-          {/* Mobile logo */}
-          <Link href="/" className="flex items-center gap-2 mb-8 lg:hidden">
-            <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
-              <FiZap className="w-4 h-4 text-white" />
-            </div>
-            <span className="text-white text-lg font-bold">Harvegen</span>
+          <Link href="/" aria-label="Harvegen home" className="mb-8 inline-flex">
+            <LogoMark className="h-10 w-10" />
           </Link>
 
-          <div className="bg-white/5 border border-white/10 backdrop-blur-sm rounded-3xl overflow-hidden">
+          {/* Back button on OTP step */}
+          {step === 'otp' && (
+            <button
+              type="button"
+              onClick={() => { setStep('form'); setError('') }}
+              className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink-500 transition-colors hover:text-ink-900"
+            >
+              <FiArrowLeft className="h-4 w-4" /> Back
+            </button>
+          )}
 
-            {/* Tab bar */}
-            {step === 'form' && (
-              <div className="flex bg-white/5">
-                {['signin', 'signup'].map(m => (
-                  <button
-                    key={m}
-                    onClick={() => switchMode(m)}
-                    className={`flex-1 py-3.5 text-sm font-semibold transition-all ${
-                      mode === m
-                        ? 'bg-primary-600 text-white'
-                        : 'text-gray-400 hover:text-white hover:bg-white/5'
-                    }`}
-                  >
-                    {m === 'signin' ? 'Sign In' : 'Sign Up'}
-                  </button>
-                ))}
-              </div>
-            )}
+          {/* Heading */}
+          <div className="mb-8">
+            <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
+              {step === 'form'
+                ? (mode === 'signin' ? 'Welcome back' : 'Create your account')
+                : 'Check your inbox'
+              }
+            </h1>
+            <p className="mt-2 text-sm text-ink-500">
+              {step === 'form'
+                ? (mode === 'signin'
+                  ? 'Enter your credentials to receive a sign-in code.'
+                  : 'Fill in your details to get started with Harvegen.')
+                : <>We sent a 6-digit code to <span className="font-medium text-ink-900">{email}</span></>
+              }
+            </p>
+          </div>
 
-            <div className="p-8">
-              {/* Back button on OTP step */}
-              {step === 'otp' && (
+          {/* Segmented mode switch */}
+          {step === 'form' && (
+            <div className="mb-6 grid grid-cols-2 gap-1 rounded-lg border border-ink-200 bg-ink-50 p-1" role="tablist">
+              {['signin', 'signup'].map(m => (
                 <button
-                  onClick={() => { setStep('form'); setError('') }}
-                  className="flex items-center gap-2 text-gray-400 hover:text-white text-sm mb-6 transition-colors"
+                  key={m}
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === m}
+                  onClick={() => switchMode(m)}
+                  className={`h-8 rounded-md text-sm font-medium transition-colors ${
+                    mode === m
+                      ? 'bg-white text-ink-900 shadow-xs ring-1 ring-ink-200'
+                      : 'text-ink-500 hover:text-ink-900'
+                  }`}
                 >
-                  <FiArrowLeft className="w-4 h-4" /> Back
+                  {m === 'signin' ? 'Sign in' : 'Sign up'}
                 </button>
-              )}
+              ))}
+            </div>
+          )}
 
-              {/* Heading */}
-              <div className="mb-6">
-                <h2 className="text-2xl font-bold text-white">
-                  {step === 'form'
-                    ? (mode === 'signin' ? 'Welcome back' : 'Create your account')
-                    : 'Check your inbox'
-                  }
-                </h2>
-                <p className="text-gray-400 text-sm mt-1">
-                  {step === 'form'
-                    ? (mode === 'signin'
-                      ? 'Enter your credentials to receive a sign-in code'
-                      : 'Fill in your details to get started')
-                    : `We sent a 6-digit code to ${email}`
-                  }
-                </p>
-              </div>
+          {/* Error */}
+          {error && (
+            <div role="alert" className="mb-5 flex items-start gap-2.5 rounded-lg bg-red-50 px-3.5 py-3 text-sm text-red-700 ring-1 ring-red-200">
+              <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
 
-              {/* Error */}
-              {error && (
-                <div className="mb-5 bg-red-500/10 border border-red-500/20 text-red-300 px-4 py-3 rounded-xl text-sm">
-                  {error}
+          {/* ── FORM STEP ─────────────────────────────────────────────── */}
+          {step === 'form' && (
+            <form onSubmit={handleFormSubmit} className="space-y-4">
+
+              {/* Name (signup) */}
+              {mode === 'signup' && (
+                <div>
+                  <label className={labelCls}>Full name</label>
+                  <div className="relative">
+                    <FiUser className={iconCls} />
+                    <input
+                      type="text" value={name}
+                      onChange={e => setName(e.target.value)}
+                      placeholder="Your full name"
+                      required autoFocus
+                      className={`${inputCls} pl-10`}
+                    />
+                  </div>
                 </div>
               )}
 
-              {/* ── FORM STEP ─────────────────────────────────────────────── */}
-              {step === 'form' && (
-                <form onSubmit={handleFormSubmit} className="space-y-4">
+              {/* Email */}
+              <div>
+                <label className={labelCls}>Email address</label>
+                <div className="relative">
+                  <FiMail className={iconCls} />
+                  <input
+                    type="email" value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    required autoFocus={mode === 'signin'}
+                    className={`${inputCls} pl-10`}
+                  />
+                </div>
+              </div>
 
-                  {/* Name (signup) */}
-                  {mode === 'signup' && (
-                    <div>
-                      <label className={labelCls}>Full Name *</label>
-                      <div className="relative">
-                        <FiUser className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 w-4 h-4" />
-                        <input
-                          type="text" value={name}
-                          onChange={e => setName(e.target.value)}
-                          placeholder="Your full name"
-                          required autoFocus
-                          className={`${inputCls} pl-10`}
-                        />
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Email */}
-                  <div>
-                    <label className={labelCls}>Email Address *</label>
-                    <div className="relative">
-                      <FiMail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 w-4 h-4" />
-                      <input
-                        type="email" value={email}
-                        onChange={e => setEmail(e.target.value)}
-                        placeholder="you@example.com"
-                        required autoFocus={mode === 'signin'}
-                        className={`${inputCls} pl-10`}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Password */}
-                  <div>
-                    <label className={labelCls}>
-                      Password *{' '}
-                      {mode === 'signup' && <span className="font-normal text-gray-500">(min 6 characters)</span>}
-                    </label>
-                    <div className="relative">
-                      <FiLock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 w-4 h-4" />
-                      <input
-                        type={showPw ? 'text' : 'password'}
-                        value={password}
-                        onChange={e => setPassword(e.target.value)}
-                        placeholder={mode === 'signin' ? 'Your password' : 'Create a strong password'}
-                        required minLength={6}
-                        className={`${inputCls} pl-10 pr-11`}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPw(s => !s)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors"
-                        tabIndex={-1}
-                      >
-                        {showPw ? <FiEyeOff className="w-4 h-4" /> : <FiEye className="w-4 h-4" />}
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* College (signup) */}
-                  {mode === 'signup' && (
-                    <div>
-                      <label className={labelCls}>College / Organization</label>
-                      <input
-                        type="text" value={college}
-                        onChange={e => setCollege(e.target.value)}
-                        placeholder="e.g. IIT Hyderabad, BITS Pilani"
-                        className={inputCls}
-                      />
-                    </div>
-                  )}
-
-                  {/* Branch (signup) */}
-                  {mode === 'signup' && (
-                    <div>
-                      <label className={labelCls}>Branch / Field of Interest</label>
-                      <select
-                        value={branch}
-                        onChange={e => setBranch(e.target.value)}
-                        className={`${inputCls} text-gray-400`}
-                      >
-                        {BRANCH_OPTIONS.map(opt => (
-                          <option key={opt.value} value={opt.value} className="bg-gray-900 text-white">
-                            {opt.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={loading || !email.trim() || !password}
-                    className="w-full flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 disabled:bg-gray-700 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-xl transition-all text-sm mt-2"
-                  >
-                    {loading
-                      ? <FiLoader className="w-5 h-5 animate-spin" />
-                      : <><FiShield className="w-4 h-4" /> {mode === 'signin' ? 'Send OTP to Sign In' : 'Send OTP to Sign Up'}</>
-                    }
-                  </button>
-
-                  <p className="text-center text-xs text-gray-600">
-                    By continuing, you agree to our Terms of Service and Privacy Policy.
-                  </p>
-                </form>
-              )}
-
-              {/* ── OTP STEP ──────────────────────────────────────────────── */}
-              {step === 'otp' && (
-                <form onSubmit={handleOtpSubmit} className="space-y-4">
-                  <div className="bg-primary-600/10 border border-primary-600/20 rounded-xl p-4 text-center">
-                    <FiMail className="w-6 h-6 text-primary-400 mx-auto mb-2" />
-                    <p className="text-gray-300 text-sm">
-                      Code sent to <span className="text-white font-mono">{email}</span>
-                    </p>
-                    <p className="text-gray-500 text-xs mt-1">Expires in 5 minutes</p>
-                  </div>
-
-                  <div>
-                    <label className={labelCls}>Verification Code</label>
-                    <input
-                      type="text" inputMode="numeric"
-                      value={otp}
-                      onChange={e => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                      placeholder="· · · · · ·"
-                      maxLength={6} autoFocus
-                      className="w-full px-4 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-600 text-center text-2xl font-mono tracking-widest focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500/50 transition-all"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={otp.length !== 6 || loading}
-                    className="w-full flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 disabled:bg-gray-700 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-xl transition-all text-sm"
-                  >
-                    {loading
-                      ? <FiLoader className="w-5 h-5 animate-spin" />
-                      : <><FiCheckCircle className="w-4 h-4" /> Verify & {mode === 'signup' ? 'Create Account' : 'Sign In'}</>
-                    }
-                  </button>
-
+              {/* Password */}
+              <div>
+                <label className={labelCls}>
+                  Password{' '}
+                  {mode === 'signup' && <span className="font-normal text-ink-400">(min 6 characters)</span>}
+                </label>
+                <div className="relative">
+                  <FiLock className={iconCls} />
+                  <input
+                    type={showPw ? 'text' : 'password'}
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    placeholder={mode === 'signin' ? 'Your password' : 'Create a strong password'}
+                    required minLength={6}
+                    className={`${inputCls} pl-10 pr-11`}
+                  />
                   <button
                     type="button"
-                    onClick={() => { setOtp(''); sendOTP() }}
-                    disabled={loading}
-                    className="w-full text-center text-sm text-gray-500 hover:text-gray-300 transition-colors disabled:opacity-50"
+                    onClick={() => setShowPw(s => !s)}
+                    aria-label={showPw ? 'Hide password' : 'Show password'}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 transition-colors hover:text-ink-700"
+                    tabIndex={-1}
                   >
-                    Didn't receive it? Resend OTP
+                    {showPw ? <FiEyeOff className="h-4 w-4" /> : <FiEye className="h-4 w-4" />}
                   </button>
-                </form>
+                </div>
+              </div>
+
+              {/* College (signup) */}
+              {mode === 'signup' && (
+                <div>
+                  <label className={labelCls}>College / organization <span className="font-normal text-ink-400">(optional)</span></label>
+                  <input
+                    type="text" value={college}
+                    onChange={e => setCollege(e.target.value)}
+                    placeholder="e.g. IIT Hyderabad, BITS Pilani"
+                    className={inputCls}
+                  />
+                </div>
               )}
-            </div>
-          </div>
+
+              {/* Branch (signup) */}
+              {mode === 'signup' && (
+                <div>
+                  <label className={labelCls}>Branch / field of interest</label>
+                  <select
+                    value={branch}
+                    onChange={e => setBranch(e.target.value)}
+                    className={`${inputCls} ${branch ? '' : 'text-ink-400'}`}
+                  >
+                    {BRANCH_OPTIONS.map(opt => (
+                      <option key={opt.value} value={opt.value} className="text-ink-900">
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              <Button
+                type="submit"
+                size="lg"
+                disabled={loading || !email.trim() || !password}
+                className="mt-2 w-full"
+              >
+                {loading
+                  ? <FiLoader className="h-4 w-4 animate-spin" />
+                  : <><FiShield className="h-4 w-4" /> {mode === 'signin' ? 'Send code to sign in' : 'Send code to sign up'}</>
+                }
+              </Button>
+
+              <p className="text-center text-xs text-ink-400">
+                By continuing, you agree to our Terms of Service and Privacy Policy.
+              </p>
+            </form>
+          )}
+
+          {/* ── OTP STEP ──────────────────────────────────────────────── */}
+          {step === 'otp' && (
+            <form onSubmit={handleOtpSubmit} className="space-y-5">
+              <div className="flex items-center gap-3 rounded-lg border border-ink-200 bg-ink-50 px-4 py-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ink-200 bg-white text-ink-600 shadow-xs">
+                  <FiMail className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm text-ink-700">
+                    Code sent to <span className="font-mono font-medium text-ink-900">{email}</span>
+                  </p>
+                  <p className="text-xs text-ink-500">Expires in 5 minutes</p>
+                </div>
+              </div>
+
+              <div>
+                <label className={labelCls}>Verification code</label>
+                <input
+                  type="text" inputMode="numeric" autoComplete="one-time-code"
+                  value={otp}
+                  onChange={e => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="000000"
+                  maxLength={6} autoFocus
+                  className={`${inputCls} h-14 text-center font-mono text-2xl tracking-[0.5em] placeholder:text-ink-300`}
+                />
+              </div>
+
+              <Button
+                type="submit"
+                size="lg"
+                disabled={otp.length !== 6 || loading}
+                className="w-full"
+              >
+                {loading
+                  ? <FiLoader className="h-4 w-4 animate-spin" />
+                  : <><FiCheckCircle className="h-4 w-4" /> Verify &amp; {mode === 'signup' ? 'create account' : 'sign in'}</>
+                }
+              </Button>
+
+              <button
+                type="button"
+                onClick={() => { setOtp(''); sendOTP() }}
+                disabled={loading}
+                className="w-full text-center text-sm text-ink-500 transition-colors hover:text-ink-900 disabled:opacity-50"
+              >
+                Didn&apos;t receive it? <span className="font-medium text-primary-600">Resend code</span>
+              </button>
+            </form>
+          )}
 
           {/* Switch mode link */}
-          <p className="text-center text-gray-500 text-sm mt-6">
+          <p className="mt-8 text-center text-sm text-ink-500">
             {mode === 'signin' ? "Don't have an account? " : 'Already have an account? '}
             <button
+              type="button"
               onClick={() => switchMode(mode === 'signin' ? 'signup' : 'signin')}
-              className="text-primary-400 hover:text-primary-300 font-semibold transition-colors"
+              className="font-medium text-primary-600 transition-colors hover:text-primary-700"
             >
-              {mode === 'signin' ? 'Sign Up' : 'Sign In'}
+              {mode === 'signin' ? 'Sign up' : 'Sign in'}
             </button>
           </p>
 
-          <p className="text-center mt-3">
-            <Link href="/" className="text-gray-600 hover:text-gray-400 text-sm transition-colors">
+          <p className="mt-3 text-center">
+            <Link href="/" className="text-sm text-ink-400 transition-colors hover:text-ink-700">
               ← Back to Harvegen
             </Link>
           </p>
         </div>
       </div>
+
+      {/* ── Right: value-prop panel (desktop) ────────────────────────────────── */}
+      <aside className="relative isolate hidden w-[46%] max-w-[640px] shrink-0 flex-col justify-between overflow-hidden border-l border-ink-800 bg-ink-950 p-12 lg:flex xl:p-16">
+        <div aria-hidden className="absolute inset-0 -z-10 bg-grid-dark mask-radial" />
+
+        <div className="flex items-center gap-2.5">
+          <LogoMark inverted className="h-7 w-7" />
+          <span className="text-[17px] font-semibold tracking-tight text-white">Harvegen</span>
+        </div>
+
+        <div>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-primary-400">Embedded systems, end to end</p>
+          <h2 className="max-w-md text-4xl font-semibold leading-tight tracking-tight text-white">
+            Learn embedded systems faster.
+          </h2>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-ink-400">
+            Join engineers mastering microcontrollers, IoT, and real-time systems — for free.
+          </p>
+
+          <ul className="mt-10 space-y-5">
+            {FEATURES.map(({ icon: Icon, title, desc }) => (
+              <li key={title} className="flex items-start gap-4">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+                  <Icon className="h-4 w-4 text-ink-200" />
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-white">{title}</p>
+                  <p className="mt-0.5 text-sm text-ink-400">{desc}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="text-xs text-ink-500">© {new Date().getFullYear()} Harvegen · All rights reserved</p>
+      </aside>
     </div>
   )
 }

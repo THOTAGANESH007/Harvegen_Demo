@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { FiSave, FiLoader } from 'react-icons/fi'
+import { FiSave, FiLoader, FiAlertCircle } from 'react-icons/fi'
 
 export default function CourseForm({ initial, isNew, endpoint, headers, onSuccess, onCancel }) {
   const [name, setName] = useState(initial?.name || '')
@@ -33,25 +33,25 @@ export default function CourseForm({ initial, isNew, endpoint, headers, onSucces
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      {error && <div className="bg-red-900/30 border border-red-500/50 text-red-400 p-3 rounded-lg text-sm">{error}</div>}
+      {error && <div className="flex items-center gap-2 rounded-lg bg-red-50 px-3.5 py-3 text-sm text-red-700 ring-1 ring-inset ring-red-200"><FiAlertCircle className="h-4 w-4 shrink-0" />{error}</div>}
 
       <div>
-        <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase">Course Name *</label>
+        <label className="mb-1.5 block text-xs font-medium text-ink-700">Course Name *</label>
         <input
           required
           value={name}
           onChange={e => setName(e.target.value)}
           placeholder="e.g. Embedded C"
-          className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary-500"
+          className="w-full bg-white border border-ink-300 rounded-lg px-3.5 py-2.5 text-sm text-ink-900 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 placeholder:text-ink-400"
         />
-        <p className="text-xs text-gray-500 mt-1">Slug is auto-generated from the name.</p>
+        <p className="text-xs text-ink-500 mt-1">Slug is auto-generated from the name.</p>
       </div>
 
-      <div className="flex justify-end gap-3 pt-4 border-t border-gray-800">
-        <button type="button" onClick={onCancel} className="px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-400 hover:bg-gray-800">
+      <div className="flex justify-end gap-3 pt-4 border-t border-ink-200">
+        <button type="button" onClick={onCancel} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-ink-300 bg-white px-4 text-sm font-medium text-ink-800 transition-colors hover:bg-ink-100 hover:text-ink-900">
           Cancel
         </button>
-        <button type="submit" disabled={loading} className="px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-sm font-semibold flex items-center gap-2">
+        <button type="submit" disabled={loading} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-700 disabled:opacity-60">
           {loading ? <FiLoader className="w-4 h-4 animate-spin" /> : <FiSave className="w-4 h-4" />}
           {isNew ? 'Create Course' : 'Save Changes'}
         </button>

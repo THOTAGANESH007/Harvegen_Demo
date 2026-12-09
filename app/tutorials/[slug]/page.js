@@ -11,7 +11,7 @@ export async function generateMetadata(props) {
   const tutorial = await Tutorial.findOne({ slug: params.slug }).lean()
   if (!tutorial) return { title: 'Module Not Found' }
   return {
-    title: `${tutorial.title} | Harvegen`,
+    title: `${tutorial.title}`,
     description: tutorial.description || '',
   }
 }

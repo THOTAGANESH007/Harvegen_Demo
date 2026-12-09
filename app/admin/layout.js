@@ -19,20 +19,20 @@ export default function AdminLayout({ children }) {
 
   if (!hydrated || !isLoggedIn) {
     return (
-      <div className="min-h-screen bg-gray-950 flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-ink-50">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-primary-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-gray-400 text-sm">Verifying access…</p>
+          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-ink-300 border-t-primary-500" />
+          <p className="text-sm text-ink-500">Verifying access…</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="bg-gray-950 flex overflow-hidden pt-[72px]" style={{ height: '100vh' }}>
+    <div className="flex overflow-hidden bg-white pt-16 text-ink-900" style={{ height: '100vh' }}>
       <AdminSidebar />
-      <main className="flex-1 overflow-y-auto">
-        <div className="p-8 pb-32">{children}</div>
+      <main className="flex-1 overflow-y-auto bg-ink-50/60">
+        <div className="mx-auto max-w-7xl px-6 py-8 pb-32 lg:px-10">{children}</div>
       </main>
     </div>
   )

@@ -1,8 +1,8 @@
 import Profile from '../../components/Profile'
 
 export const metadata = {
-  title: 'Profile - Embedded Projects Hub',
-  description: 'Your personal dashboard and learning progress on Embedded Projects Hub.',
+  title: 'Profile',
+  description: 'Your personal dashboard and learning progress on Harvegen.',
 }
 
 export default function ProfilePage() {

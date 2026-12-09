@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { FiLayers, FiBookOpen, FiPackage, FiMail, FiImage, FiTrendingUp, FiLoader } from 'react-icons/fi'
+import { FiLayers, FiBookOpen, FiPackage, FiMail, FiArrowUpRight, FiZap, FiPlus, FiCheckCircle } from 'react-icons/fi'
 
 const CARDS = [
-  { label: 'Projects', endpoint: '/api/projects', icon: FiLayers, href: '/admin/projects', color: 'from-blue-600 to-blue-700' },
-  { label: 'Tutorials', endpoint: '/api/tutorials', icon: FiBookOpen, href: '/admin/tutorials', color: 'from-emerald-600 to-emerald-700' },
-  { label: 'Resources', endpoint: '/api/resources', icon: FiPackage, href: '/admin/resources', color: 'from-violet-600 to-violet-700' },
-  { label: 'Leads', endpoint: '/api/contact', icon: FiMail, href: '/admin/leads', color: 'from-amber-600 to-amber-700' },
+  { label: 'Projects', endpoint: '/api/projects', icon: FiLayers, href: '/admin/projects' },
+  { label: 'Tutorials', endpoint: '/api/tutorials', icon: FiBookOpen, href: '/admin/tutorials' },
+  { label: 'Resources', endpoint: '/api/resources', icon: FiPackage, href: '/admin/resources' },
+  { label: 'Leads', endpoint: '/api/contact', icon: FiMail, href: '/admin/leads' },
 ]
 
 export default function AdminDashboardPage() {
@@ -39,33 +39,38 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-white">Dashboard</h1>
-        <p className="text-gray-400 mt-1">Welcome to the Harvegen Admin CMS. Manage all platform content from here.</p>
+      <div className="flex flex-col gap-1 border-b border-ink-200 pb-6">
+        <p className="text-xs font-medium uppercase tracking-wide text-ink-500">Overview</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink-900">Dashboard</h1>
+        <p className="text-sm text-ink-500">Welcome to the Harvegen Admin CMS. Manage all platform content from here.</p>
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-        {CARDS.map(({ label, icon: Icon, href, color }) => (
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {CARDS.map(({ label, icon: Icon, href }) => (
           <Link key={label} href={href}
-            className="group bg-gray-900 border border-gray-800 rounded-2xl p-6 hover:border-gray-600 transition-all hover:-translate-y-0.5 hover:shadow-xl">
-            <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center mb-4`}>
-              <Icon className="w-6 h-6 text-white" />
+            className="group rounded-xl border border-ink-200 bg-white p-5 transition-colors hover:border-ink-300 hover:bg-ink-50">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium text-ink-500">{label}</span>
+              <Icon className="h-4 w-4 text-ink-500 transition-colors group-hover:text-ink-700" />
             </div>
-            <div className="text-3xl font-bold text-white mb-1">
-              {loading ? <FiLoader className="w-6 h-6 animate-spin text-gray-600" /> : stats[label] ?? 0}
+            <div className="mt-3 font-mono text-3xl font-semibold tabular-nums tracking-tight text-ink-900">
+              {loading ? <span className="inline-block h-8 w-14 animate-pulse rounded-md bg-ink-100 align-middle" /> : stats[label] ?? 0}
             </div>
-            <div className="text-gray-400 text-sm font-medium">{label}</div>
+            <div className="mt-2 flex items-center gap-1 text-xs text-ink-500 transition-colors group-hover:text-primary-600">
+              Manage <FiArrowUpRight className="h-3 w-3" />
+            </div>
           </Link>
         ))}
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
-        <h2 className="text-white font-bold text-lg mb-4 flex items-center gap-2">
-          <FiTrendingUp className="w-5 h-5 text-primary-400" /> Quick Actions
-        </h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="rounded-xl border border-ink-200 bg-white">
+        <div className="flex items-center gap-2 border-b border-ink-200 px-5 py-4">
+          <FiZap className="h-4 w-4 text-primary-600" />
+          <h2 className="text-sm font-semibold text-ink-900">Quick actions</h2>
+        </div>
+        <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { label: 'Add Project', href: '/admin/projects', desc: 'Create a new embedded project' },
             { label: 'Add Tutorial', href: '/admin/tutorials', desc: 'Write a new tutorial article' },
@@ -73,21 +78,29 @@ export default function AdminDashboardPage() {
             { label: 'View Leads', href: '/admin/leads', desc: 'Check contact form submissions' },
           ].map(a => (
             <Link key={a.label} href={a.href}
-              className="flex flex-col gap-1 p-4 bg-gray-800/60 hover:bg-gray-800 border border-gray-700 hover:border-primary-600/50 rounded-xl transition-all group">
-              <span className="text-white text-sm font-semibold group-hover:text-primary-400 transition-colors">{a.label}</span>
-              <span className="text-gray-500 text-xs">{a.desc}</span>
+              className="group flex items-start gap-3 rounded-lg border border-ink-200 bg-ink-50/60 p-4 transition-colors hover:border-ink-300 hover:bg-ink-50">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-ink-300 bg-white text-ink-500 transition-colors group-hover:text-ink-900">
+                <FiPlus className="h-4 w-4" />
+              </div>
+              <div className="min-w-0">
+                <span className="block text-sm font-medium text-ink-900">{a.label}</span>
+                <span className="block text-xs text-ink-500">{a.desc}</span>
+              </div>
             </Link>
           ))}
         </div>
       </div>
 
       {/* Info Banner */}
-      <div className="bg-primary-600/10 border border-primary-600/20 rounded-2xl p-6">
-        <h3 className="text-primary-400 font-semibold mb-2">🚀 CMS Active</h3>
-        <p className="text-gray-400 text-sm leading-relaxed">
-          All content is now database-driven. Changes made here are immediately reflected on the live site.
-          The API is protected with RBAC — only admin users can write or delete data.
-        </p>
+      <div className="flex gap-3 rounded-xl border border-ink-200 bg-white p-5">
+        <FiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+        <div>
+          <h3 className="text-sm font-semibold text-ink-900">CMS active</h3>
+          <p className="mt-1 text-sm leading-relaxed text-ink-500">
+            All content is now database-driven. Changes made here are immediately reflected on the live site.
+            The API is protected with RBAC — only admin users can write or delete data.
+          </p>
+        </div>
       </div>
     </div>
   )

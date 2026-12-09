@@ -1,183 +1,163 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
+import Link from 'next/link'
 import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
-import { FiChevronLeft, FiChevronRight } from 'react-icons/fi'
-import { Button } from './ui/button'
+import { FiChevronLeft, FiChevronRight, FiArrowUpRight } from 'react-icons/fi'
 import { HeroSliderSkeleton } from './ui/skeletons'
 
-// Fallback static slides — used when DB has no slides yet (zero-regression safety)
+// Fallback slides — used when the CMS has no hero slides yet.
 const FALLBACK_SLIDES = [
   {
     _id: 'f1',
     imageURL: '/iot2.jpg',
-    subtitle: 'Open Source Learning Platform',
-    title: 'Embedded Systems',
-    description: 'Master microcontrollers, IoT, and embedded C programming with hands-on projects.',
-    ctaText: 'Explore Projects',
+    subtitle: 'Embedded C',
+    title: 'From registers to real products',
+    description: 'Master microcontrollers and embedded C with hands-on, production-style projects.',
+    ctaText: 'Explore projects',
     ctaLink: '/projects',
   },
   {
     _id: 'f2',
     imageURL: '/iot3.jpg',
-    subtitle: 'Practical IoT Solutions',
-    title: 'IoT Development',
-    description: 'Build smart connected devices with ESP8266, sensors, and cloud integration.',
-    ctaText: 'View IoT Projects',
+    subtitle: 'IoT',
+    title: 'Connected devices, end to end',
+    description: 'Sensors, ESP8266 and cloud dashboards — wired up and explained.',
+    ctaText: 'View IoT projects',
     ctaLink: '/projects',
   },
   {
     _id: 'f3',
     imageURL: '/vlsi 2.jpg',
-    subtitle: 'VLSI Design & FPGA',
-    title: 'Hardware Design',
-    description: 'Learn digital circuit design, Verilog, FPGA programming, and hardware acceleration.',
-    ctaText: 'Explore Hardware',
+    subtitle: 'VLSI & FPGA',
+    title: 'Digital hardware design',
+    description: 'Verilog, FPGA workflows and hardware acceleration fundamentals.',
+    ctaText: 'Explore hardware',
     ctaLink: '/projects',
   },
   {
     _id: 'f4',
     imageURL: '/iot.jpeg',
-    subtitle: 'ARM Cortex-M Programming',
-    title: 'Microcontrollers',
-    description: 'Program STM32, LPC1768, and other ARM-based microcontrollers from scratch.',
+    subtitle: 'ARM Cortex-M',
+    title: 'STM32 and LPC1768 from scratch',
+    description: 'Clock trees, GPIO, timers and interrupts on real ARM silicon.',
     ctaText: 'Browse MCUs',
     ctaLink: '/microcontrollers',
   },
 ]
 
+/**
+ * Hero showcase — a framed carousel of CMS-managed slides (Admin → Hero slider).
+ */
 export default function HeroBanner() {
   const [slides, setSlides] = useState([])
   const [loading, setLoading] = useState(true)
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, speed: 0.8 },
-    [Autoplay({ delay: 3000, stopOnInteraction: false })]
-  )
   const [selectedIndex, setSelectedIndex] = useState(0)
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 28 }, [
+    Autoplay({ delay: 5000, stopOnInteraction: false, stopOnMouseEnter: true }),
+  ])
 
   useEffect(() => {
-    const fetchSlides = async () => {
-      try {
-        const res = await fetch('/api/hero-slider')
-        const json = await res.json()
-        if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-          setSlides(json.data)
-        } else {
-          setSlides(FALLBACK_SLIDES)
-        }
-      } catch {
-        setSlides(FALLBACK_SLIDES)
-      } finally {
-        setLoading(false)
-      }
+    let cancelled = false
+    fetch('/api/hero-slider')
+      .then((r) => r.json())
+      .then((json) => {
+        if (cancelled) return
+        setSlides(json.success && Array.isArray(json.data) && json.data.length > 0 ? json.data : FALLBACK_SLIDES)
+      })
+      .catch(() => !cancelled && setSlides(FALLBACK_SLIDES))
+      .finally(() => !cancelled && setLoading(false))
+    return () => {
+      cancelled = true
     }
-    fetchSlides()
   }, [])
 
   useEffect(() => {
     if (!emblaApi) return
     const onSelect = () => setSelectedIndex(emblaApi.selectedScrollSnap())
     emblaApi.on('select', onSelect)
+    emblaApi.on('reInit', onSelect)
     onSelect()
   }, [emblaApi])
+
+  const scrollTo = useCallback((i) => emblaApi?.scrollTo(i), [emblaApi])
 
   if (loading) return <HeroSliderSkeleton />
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0">
-        <div ref={emblaRef} className="overflow-hidden h-full">
-          <div className="flex h-full" style={{ WebkitUserSelect: 'none' }}>
-            {slides.map((slide) => (
-              <div key={slide._id} className="flex-[0_0_100%] min-w-0 h-screen relative">
+    <div className="relative rounded-2xl border border-ink-200 bg-white/70 p-1.5 shadow-card-hover backdrop-blur">
+      <div className="relative overflow-hidden rounded-xl bg-ink-900" ref={emblaRef}>
+        <div className="flex touch-pan-y">
+          {slides.map((slide, i) => (
+            <div key={slide._id} className="relative min-w-0 flex-[0_0_100%]">
+              <div className="relative aspect-[4/3] w-full">
                 <img
                   src={slide.imageURL}
-                  alt={slide.title}
-                  className="w-full h-full object-cover"
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-cover"
+                  loading={i === 0 ? 'eager' : 'lazy'}
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40" />
-                <div className="absolute inset-0 flex items-center justify-center z-10">
-                  <div className="max-w-[1400px] mx-auto px-5 sm:px-8 w-full pt-24 sm:pt-32 pb-16 sm:pb-20">
-                    <div className="flex items-center gap-3 mb-3 sm:mb-4 animate-fade-in">
-                      <span className="w-8 sm:w-12 h-px bg-primary-400" />
-                      <span className="text-primary-400 font-semibold tracking-wider uppercase text-xs sm:text-sm">
-                        {slide.subtitle}
-                      </span>
-                    </div>
-                    <h1 className="text-white font-display text-3xl sm:text-5xl md:text-7xl font-bold mb-4 sm:mb-6 leading-tight animate-slide-up">
-                      {slide.title}
-                    </h1>
-                    <p className="text-gray-300 text-base sm:text-xl md:text-2xl max-w-[700px] mb-6 sm:mb-10 leading-relaxed animate-slide-up">
-                      {slide.description}
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 animate-slide-up">
-                      <Button
-                        href={slide.ctaLink}
-                        variant="default"
-                        size="lg"
-                        className="bg-primary-600 hover:bg-primary-700 text-white shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
-                      >
-                        {slide.ctaText}
-                      </Button>
-                      <Button
-                        href="/tutorials"
-                        variant="secondary"
-                        size="lg"
-                        className="bg-white/10 backdrop-blur-sm text-white border border-white/30 hover:bg-white/20 hover:border-white shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
-                      >
-                        Start Learning
-                      </Button>
-                    </div>
-                  </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/30 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                  {slide.subtitle && (
+                    <span className="mb-3 inline-flex items-center rounded-md bg-white/10 px-2 py-0.5 text-xs font-medium text-white ring-1 ring-inset ring-white/20 backdrop-blur">
+                      {slide.subtitle}
+                    </span>
+                  )}
+                  <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{slide.title}</h2>
+                  {slide.description && (
+                    <p className="mt-1.5 line-clamp-2 max-w-md text-sm leading-relaxed text-ink-200">{slide.description}</p>
+                  )}
+                  {slide.ctaLink && (
+                    <Link
+                      href={slide.ctaLink}
+                      className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-white underline-offset-4 hover:underline"
+                    >
+                      {slide.ctaText || 'Learn more'} <FiArrowUpRight className="h-4 w-4" />
+                    </Link>
+                  )}
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
 
-        {/* Navigation Arrows */}
-        <button
-          onClick={() => emblaApi?.scrollPrev()}
-          className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-12 sm:h-12 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/20 hover:scale-110 transition-all duration-300"
-          aria-label="Previous slide"
-        >
-          <FiChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-        </button>
-        <button
-          onClick={() => emblaApi?.scrollNext()}
-          className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-12 sm:h-12 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/20 hover:scale-110 transition-all duration-300"
-          aria-label="Next slide"
-        >
-          <FiChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-        </button>
+        {slides.length > 1 && (
+          <div className="absolute right-4 top-4 flex gap-1.5">
+            <button
+              onClick={() => emblaApi?.scrollPrev()}
+              aria-label="Previous slide"
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink-950/40 text-white ring-1 ring-inset ring-white/15 backdrop-blur transition-colors hover:bg-ink-950/60"
+            >
+              <FiChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => emblaApi?.scrollNext()}
+              aria-label="Next slide"
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink-950/40 text-white ring-1 ring-inset ring-white/15 backdrop-blur transition-colors hover:bg-ink-950/60"
+            >
+              <FiChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Gradient Orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
-        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-primary-500/20 rounded-full blur-3xl animate-pulse-slow" />
-        <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl animate-pulse-slow" />
-      </div>
-
-      {/* Slide Indicators */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-3">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => emblaApi?.scrollTo(index)}
-            className={`w-3 h-3 rounded-full transition-all duration-300 focus:outline-none ${
-              index === selectedIndex ? 'bg-primary-500 w-10' : 'bg-white/40 hover:bg-white/60'
-            }`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
-      </div>
-
-      {/* Scroll Indicator — hidden on small screens */}
-      <div className="hidden sm:flex absolute bottom-8 right-8 z-20 flex-col items-center text-white/60">
-        <span className="text-xs tracking-wider uppercase mb-2">Scroll</span>
-        <div className="w-px h-8 bg-gradient-to-b from-white/60 to-transparent animate-bounce" />
-      </div>
-    </section>
+      {slides.length > 1 && (
+        <div className="flex items-center justify-center gap-1.5 pb-1 pt-3">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => scrollTo(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              aria-current={i === selectedIndex}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                i === selectedIndex ? 'w-6 bg-ink-900' : 'w-1.5 bg-ink-300 hover:bg-ink-400'
+              }`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
   )
 }

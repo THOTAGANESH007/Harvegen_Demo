@@ -85,19 +85,19 @@ export default function AdminCoursesPage() {
   }
 
   return (
-    <div className="p-6 max-w-3xl mx-auto">
+    <div className="max-w-3xl">
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-ink-200 pb-6">
         <div>
-          <h1 className="text-2xl font-bold text-white">Courses</h1>
-          <p className="text-gray-400 text-sm mt-0.5">Drag rows to reorder how courses appear on the site.</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink-900">Courses</h1>
+          <p className="text-ink-500 text-sm mt-0.5">Drag rows to reorder how courses appear on the site.</p>
         </div>
         <div className="flex items-center gap-3">
           {orderChanged && (
             <button
               onClick={saveOrder}
               disabled={saving}
-              className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold transition-colors"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-ink-300 bg-white px-3.5 text-sm font-medium text-ink-800 transition-colors hover:bg-ink-100 hover:text-ink-900 disabled:opacity-40"
             >
               {saving ? <FiLoader className="w-4 h-4 animate-spin" /> : <FiSave className="w-4 h-4" />}
               Save Order
@@ -105,32 +105,32 @@ export default function AdminCoursesPage() {
           )}
           <button
             onClick={() => setEditing('new')}
-            className="flex items-center gap-2 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-sm font-semibold transition-colors"
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary-600 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-700 disabled:opacity-60"
           >
             <FiPlus className="w-4 h-4" /> Add Course
           </button>
         </div>
       </div>
 
-      {error && <div className="bg-red-900/30 border border-red-500/50 text-red-400 p-3 rounded-lg text-sm mb-4">{error}</div>}
+      {error && <div className="flex items-center gap-2 rounded-lg bg-red-50 px-3.5 py-3 text-sm text-red-700 ring-1 ring-inset ring-red-200 mb-4">{error}</div>}
 
       {/* Course list */}
-      <div className="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden">
+      <div className="bg-white border border-ink-200 rounded-xl overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-32">
-            <FiLoader className="w-6 h-6 animate-spin text-gray-500" />
+            <FiLoader className="w-6 h-6 animate-spin text-ink-500" />
           </div>
         ) : courses.length === 0 ? (
-          <p className="text-center text-gray-500 py-12 text-sm">No courses yet. Add one above.</p>
+          <p className="text-center text-ink-500 py-12 text-sm">No courses yet. Add one above.</p>
         ) : (
           <table className="w-full">
-            <thead className="border-b border-gray-800">
+            <thead className="border-b border-ink-200">
               <tr>
                 <th className="w-10 px-4 py-3" />
-                <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase">#</th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase">Course Name</th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-gray-400 uppercase">Slug</th>
-                <th className="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-right">Actions</th>
+                <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide text-ink-500">#</th>
+                <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide text-ink-500">Course Name</th>
+                <th className="text-left px-4 py-3 text-xs font-medium uppercase tracking-wide text-ink-500">Slug</th>
+                <th className="px-4 py-3 text-right text-xs font-medium uppercase tracking-wide text-ink-500">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -142,26 +142,26 @@ export default function AdminCoursesPage() {
                   onDragEnter={() => onDragEnter(idx)}
                   onDragEnd={onDragEnd}
                   onDragOver={e => e.preventDefault()}
-                  className="border-b border-gray-800/50 hover:bg-gray-800/40 transition-colors cursor-grab active:cursor-grabbing group"
+                  className="border-b border-ink-200 last:border-0 hover:bg-ink-50 transition-colors cursor-grab active:cursor-grabbing group"
                 >
-                  <td className="px-3 py-3 text-gray-600 group-hover:text-gray-400">
+                  <td className="px-3 py-3 text-ink-500 group-hover:text-ink-600">
                     <FiMenu className="w-4 h-4" />
                   </td>
-                  <td className="px-4 py-3 text-gray-500 text-sm">{idx + 1}</td>
-                  <td className="px-4 py-3 font-semibold text-white">{course.name}</td>
-                  <td className="px-4 py-3 text-gray-400 font-mono text-xs">{course.slug}</td>
+                  <td className="px-4 py-3 text-ink-500 text-sm">{idx + 1}</td>
+                  <td className="px-4 py-3 font-medium text-ink-900">{course.name}</td>
+                  <td className="px-4 py-3 text-ink-500 font-mono text-xs">{course.slug}</td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => setEditing(course)}
-                        className="p-1.5 text-gray-400 hover:text-primary-400 hover:bg-primary-900/20 rounded-lg transition-colors"
+                        className="rounded-md p-1.5 text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-900"
                         title="Edit"
                       >
                         <FiEdit2 className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => setDeleteId(course._id)}
-                        className="p-1.5 text-gray-400 hover:text-red-400 hover:bg-red-900/20 rounded-lg transition-colors"
+                        className="rounded-md p-1.5 text-ink-500 transition-colors hover:bg-red-50 hover:text-red-600"
                         title="Delete"
                       >
                         <FiTrash2 className="w-4 h-4" />
@@ -177,9 +177,9 @@ export default function AdminCoursesPage() {
 
       {/* Edit / Add Modal */}
       {editing !== null && (
-        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div className="bg-gray-900 border border-gray-700 rounded-2xl p-6 w-full max-w-md shadow-2xl">
-            <h2 className="text-white font-bold text-lg mb-5">
+        <div className="fixed inset-0 bg-ink-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white border border-ink-200 rounded-xl p-6 w-full max-w-md shadow-card-hover">
+            <h2 className="mb-5 text-base font-semibold text-ink-900">
               {editing === 'new' ? 'Add Course' : `Edit: ${editing.name}`}
             </h2>
             <CourseForm
@@ -196,16 +196,16 @@ export default function AdminCoursesPage() {
 
       {/* Delete Confirm Modal */}
       {deleteId && (
-        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div className="bg-gray-900 border border-gray-700 rounded-2xl p-6 w-full max-w-sm shadow-2xl">
-            <h2 className="text-white font-bold text-base mb-2">Delete Course?</h2>
-            <p className="text-gray-400 text-sm mb-6">This will permanently delete the course. Modules and articles under it will remain but become unlinked.</p>
+        <div className="fixed inset-0 bg-ink-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white border border-ink-200 rounded-xl p-6 w-full max-w-sm shadow-card-hover">
+            <h2 className="mb-2 text-base font-semibold text-ink-900">Delete Course?</h2>
+            <p className="text-ink-500 text-sm mb-6">This will permanently delete the course. Modules and articles under it will remain but become unlinked.</p>
             <div className="flex justify-end gap-3">
-              <button onClick={() => setDeleteId(null)} className="px-4 py-2 text-gray-400 hover:bg-gray-800 rounded-xl text-sm">Cancel</button>
+              <button onClick={() => setDeleteId(null)} className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-ink-300 bg-white px-3.5 text-sm font-medium text-ink-800 transition-colors hover:bg-ink-100 hover:text-ink-900 disabled:opacity-40">Cancel</button>
               <button
                 onClick={handleDelete}
                 disabled={deleteLoading}
-                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold flex items-center gap-2"
+                className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-red-600 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-red-500 disabled:opacity-60"
               >
                 {deleteLoading ? <FiLoader className="w-4 h-4 animate-spin" /> : <FiTrash2 className="w-4 h-4" />}
                 Delete
